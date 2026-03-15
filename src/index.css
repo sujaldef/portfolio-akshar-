@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 3%;
+    --foreground: 40 10% 90%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 40 10% 90%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 40 10% 90%;
+
+    --primary: 38 80% 55%;
+    --primary-foreground: 0 0% 3%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 40 10% 80%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 50%;
+
+    --accent: 38 80% 55%;
+    --accent-foreground: 0 0% 3%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 38 80% 55%;
+
+    --radius: 0.25rem;
+
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 40 10% 90%;
+    --sidebar-primary: 38 80% 55%;
+    --sidebar-primary-foreground: 0 0% 3%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 40 10% 90%;
+    --sidebar-border: 0 0% 14%;
+    --sidebar-ring: 38 80% 55%;
+
+    /* Custom tokens */
+    --gold: 38 80% 55%;
+    --gold-dim: 38 60% 35%;
+    --surface-elevated: 0 0% 8%;
+    --text-dim: 0 0% 40%;
+
+    /* Add a custom local font: place files under public/fonts/CustomDisplay.woff2 */
+    /* Browser will fallback to Playfair Display if the local font is not present */
+    --font-display: 'CustomDisplay', 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+}
+
+/* Example local font-face. Add files to public/fonts/ and update src as needed. */
+@font-face {
+  font-family: 'CustomDisplay';
+  src: url('/fonts/CustomDisplay.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .cinema-overlay {
+    background: linear-gradient(
+      to bottom,
+      hsl(0 0% 3% / 0.6) 0%,
+      hsl(0 0% 3% / 0.2) 40%,
+      hsl(0 0% 3% / 0.8) 100%
+    );
+  }
+
+  .cinema-grain {
+    position: relative;
+  }
+
+  .cinema-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .project-card {
+    @apply relative overflow-hidden cursor-pointer;
+    aspect-ratio: 16/9;
+  }
+
+  .project-card img {
+    @apply w-full h-full object-cover transition-transform duration-700 ease-out;
+  }
+
+  .project-card:hover img {
+    transform: scale(1.05);
+  }
+
+  .project-card .project-info {
+    @apply absolute inset-0 flex flex-col justify-end p-6 md:p-8 opacity-0 transition-opacity duration-500;
+    background: linear-gradient(to top, hsl(0 0% 0% / 0.8) 0%, transparent 60%);
+  }
+
+  .project-card:hover .project-info {
+    @apply opacity-100;
+  }
+
+  .section-label {
+    @apply text-xs uppercase tracking-[0.3em] font-medium;
+    color: hsl(var(--gold));
+    font-family: var(--font-body);
+  }
+
+  .heading-display {
+    font-family: var(--font-display);
+    @apply font-light tracking-tight;
+  }
+
+  .nav-link {
+    @apply text-sm uppercase tracking-[0.15em] transition-colors duration-300;
+    color: hsl(var(--muted-foreground));
+    font-family: var(--font-body);
+  }
+
+  .nav-link:hover {
+    color: hsl(var(--foreground));
+  }
+
+  .gold-line {
+    @apply h-px;
+    background: linear-gradient(to right, hsl(var(--gold) / 0.6), transparent);
+  }
+}
+
+@layer utilities {
+  .animate-reveal-up {
+    animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-reveal-up-delay {
+    animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    opacity: 0;
+  }
+
+  .animate-reveal-up-delay-2 {
+    animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-slow {
+    animation: fadeSlow 1.2s ease-out forwards;
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Scrollbar width */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* Track (background) */
+::-webkit-scrollbar-track {
+  background: #0a0a0a; /* dark background */
+}
+
+/* Scroll thumb */ 
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffffff, #ffffff); /* yellow gradient */
+  border-radius: 999px;
+  border: 2px solid #0a0a0a;
+}
+
+/* Hover effect */
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ffffff, #fbfbfb);
+}
