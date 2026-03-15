@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "git lfs install && git config lfs.url https://github.com/sujaldef/portfolio-akshar-.git/info/lfs && git lfs fetch https://github.com/sujaldef/portfolio-akshar-.git main && git lfs checkout && npm run build",
+  "buildCommand": "git lfs install && LFS_URL=$(git config --get remote.origin.url) && git config lfs.url \"${LFS_URL%.git}/info/lfs\" && git lfs fetch origin ${VERCEL_GIT_COMMIT_SHA:-main} && git lfs checkout && npm run build",
   "rewrites": [
     {
       "source": "/(.*)",
