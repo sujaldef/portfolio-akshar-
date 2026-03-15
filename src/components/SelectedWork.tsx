@@ -65,7 +65,7 @@ const VideoCard = ({ item }: { item: any }) => {
           }
         });
       },
-      { rootMargin: "200px" }
+      { rootMargin: '200px' },
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -73,6 +73,11 @@ const VideoCard = ({ item }: { item: any }) => {
   const togglePlay = () => {
     const v = videoRef.current;
     if (!v) return;
+
+    if (!shouldLoad) {
+      setShouldLoad(true);
+      return;
+    }
 
     if (v.paused) {
       v.play()
@@ -93,52 +98,53 @@ const VideoCard = ({ item }: { item: any }) => {
   };
 
   return (
-   <div ref={containerRef} className="project-card relative overflow-hidden mx-auto w-[70%] group">
+    <div
+      ref={containerRef}
+      className="project-card relative overflow-hidden mx-auto w-[70%] group"
+    >
       <video
         ref={videoRef}
         poster={item.cover}
         loop
         muted
         playsInline
-        preload={shouldLoad ? "metadata" : "none"}
+        preload="none"
         className="w-full h-80 md:h-[520px] object-cover transition duration-300"
         onEnded={() => setIsPlaying(false)}
         {...(shouldLoad ? { src: item.video } : {})}
       />
 
       {/* Controls */}
-    <div className="absolute bottom-4 right-4 z-20 flex items-center gap-2">
+      <div className="absolute bottom-4 right-4 z-20 flex items-center gap-2">
+        <button
+          onClick={togglePlay}
+          className="w-9 h-9 rounded-full bg-black/80 flex items-center justify-center"
+        >
+          {isPlaying ? (
+            <Pause size={16} className="text-white fill-white" />
+          ) : (
+            <Play size={16} className="text-white fill-white ml-[2px]" />
+          )}
+        </button>
 
-  <button
-    onClick={togglePlay}
-    className="w-9 h-9 rounded-full bg-black/80 flex items-center justify-center"
-  >
-    {isPlaying ? (
-      <Pause size={16} className="text-white fill-white" />
-    ) : (
-      <Play size={16} className="text-white fill-white ml-[2px]" />
-    )}
-  </button>
+        <button
+          onClick={toggleMute}
+          className="w-8 h-8 rounded-full bg-black/80 flex items-center justify-center"
+        >
+          {isMuted ? (
+            <VolumeX size={14} className="text-white" />
+          ) : (
+            <Volume2 size={14} className="text-white" />
+          )}
+        </button>
 
-  <button
-    onClick={toggleMute}
-    className="w-8 h-8 rounded-full bg-black/80 flex items-center justify-center"
-  >
-    {isMuted ? (
-      <VolumeX size={14} className="text-white" />
-    ) : (
-      <Volume2 size={14} className="text-white" />
-    )}
-  </button>
-
-  <button
-    onClick={toggleFullscreen}
-    className="w-8 h-8 rounded-full bg-black/80 flex items-center justify-center"
-  >
-    <Maximize size={14} className="text-white" />
-  </button>
-
-</div>
+        <button
+          onClick={toggleFullscreen}
+          className="w-8 h-8 rounded-full bg-black/80 flex items-center justify-center"
+        >
+          <Maximize size={14} className="text-white" />
+        </button>
+      </div>
       <div className="project-info absolute bottom-0 left-0 w-full p-6 bg-black/40">
         <span className="text-xs text-white/70 uppercase tracking-widest">
           {item.category}

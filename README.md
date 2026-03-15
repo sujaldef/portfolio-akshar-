@@ -73,3 +73,30 @@ To connect a domain, navigate to Project > Settings > Domains and click Connect 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
 
 # portfolio-akshar-
+
+## Vercel deployment notes (important)
+
+This project stores large video assets using Git LFS. The Vercel build must fetch LFS objects, otherwise deployed videos become pointer text files and will not play.
+
+The repository includes this in [vercel.json](vercel.json):
+
+```json
+"buildCommand": "git lfs pull && npm run build"
+```
+
+If your Vercel build logs show Git LFS errors, switch to one of these options:
+
+1. Host videos on a media CDN (Cloudinary, Mux, Bunny, Cloudflare R2 + Stream).
+2. Keep only lightweight poster images in this repo and serve videos by URL.
+
+## Media performance notes
+
+Some source files are very large (for example one video is over 500 MB). Instant loading is not possible for files of that size over typical mobile or 4G networks.
+
+The frontend now reduces initial load by:
+
+1. Lazy-loading video sources only when cards come near viewport.
+2. Rendering gallery items in batches with a Load More button.
+3. Applying immutable cache headers for built assets on Vercel.
+
+For truly fast playback without visible quality loss, use adaptive streaming (HLS/DASH) from a media CDN and keep per-rendition bitrates optimized.

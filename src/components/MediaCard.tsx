@@ -1,6 +1,6 @@
-import { useRef, useState, type MouseEvent } from "react";
-import { Maximize2, Volume2, VolumeX } from "lucide-react";
-import type { PortfolioMediaItem } from "@/utils/loadPortfolioMedia";
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { Maximize2, Volume2, VolumeX } from 'lucide-react';
+import type { PortfolioMediaItem } from '@/utils/loadPortfolioMedia';
 
 interface MediaCardProps {
   item: PortfolioMediaItem;
@@ -9,10 +9,37 @@ interface MediaCardProps {
 
 const MediaCard = ({ item, onOpen }: MediaCardProps) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const containerRef = useRef<HTMLElement | null>(null);
   const [isMuted, setIsMuted] = useState(true);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    if (item.type !== 'video' || !containerRef.current) return;
+
+    const element = containerRef.current;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setShouldLoad(true);
+            observer.disconnect();
+          }
+        });
+      },
+      { rootMargin: '120px' },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [item.type]);
 
   const handleMouseEnter = async () => {
-    if (item.type !== "video" || !videoRef.current) return;
+    if (item.type !== 'video' || !videoRef.current) return;
+
+    if (!shouldLoad) {
+      setShouldLoad(true);
+      return;
+    }
 
     try {
       await videoRef.current.play();
@@ -22,7 +49,7 @@ const MediaCard = ({ item, onOpen }: MediaCardProps) => {
   };
 
   const handleMouseLeave = () => {
-    if (item.type !== "video" || !videoRef.current) return;
+    if (item.type !== 'video' || !videoRef.current) return;
 
     videoRef.current.pause();
   };
@@ -45,21 +72,22 @@ const MediaCard = ({ item, onOpen }: MediaCardProps) => {
 
   return (
     <article
+      ref={containerRef}
       className="group relative mb-4 cursor-pointer overflow-hidden rounded-md bg-black/30 break-inside-avoid"
       onClick={() => onOpen(item)}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      {item.type === "video" ? (
+      {item.type === 'video' ? (
         <>
           <video
             ref={videoRef}
-            src={item.src}
             muted
             loop
             playsInline
-            preload="metadata"
+            preload={shouldLoad ? 'metadata' : 'none'}
             className="h-auto w-full object-cover"
+            {...(shouldLoad ? { src: item.src } : {})}
           >
             Your browser does not support the video tag.
           </video>
@@ -71,9 +99,13 @@ const MediaCard = ({ item, onOpen }: MediaCardProps) => {
               type="button"
               onClick={toggleSound}
               className="rounded-full bg-black/60 p-2 text-white transition hover:bg-black/75"
-              aria-label={isMuted ? "Unmute video" : "Mute video"}
+              aria-label={isMuted ? 'Unmute video' : 'Mute video'}
             >
-              {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              {isMuted ? (
+                <VolumeX className="h-4 w-4" />
+              ) : (
+                <Volume2 className="h-4 w-4" />
+              )}
             </button>
             <button
               type="button"
@@ -95,8 +127,12 @@ const MediaCard = ({ item, onOpen }: MediaCardProps) => {
       )}
 
       <div className="absolute inset-x-0 bottom-0 z-[5] bg-gradient-to-t from-black/70 to-transparent p-3">
-        <h3 className="truncate text-sm font-medium text-white">{item.title}</h3>
-        <p className="text-[11px] uppercase tracking-widest text-white/70">{item.category}</p>
+        <h3 className="truncate text-sm font-medium text-white">
+          {item.title}
+        </h3>
+        <p className="text-[11px] uppercase tracking-widest text-white/70">
+          {item.category}
+        </p>
       </div>
     </article>
   );
