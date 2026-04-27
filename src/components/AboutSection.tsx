@@ -41,12 +41,12 @@ const AboutSection = () => {
 
         {/* IMAGE */}
         <div className="relative aspect-[5/8] w-full max-w-sm mx-auto overflow-hidden">
-  <img
-    src="/user.jpeg"
-    alt="Akshar Ananya"
-    className="w-full h-full object-cover"
-    loading="lazy"
-  />
+ <img
+  src={`${import.meta.env.BASE_URL}user.jpeg`}
+  alt="Akshar Ananya"
+  className="w-full h-full object-cover"
+  loading="lazy"
+/>
   <div className="absolute inset-0 bg-background/20" />
 </div>
 
