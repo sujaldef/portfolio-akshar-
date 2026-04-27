@@ -1,7 +1,8 @@
 import { getCloudinaryUrlByFileName } from '@/utils/cloudinary-urls';
 
 const heroBg = getCloudinaryUrlByFileName('hero_ak.png') ?? '';
-const userImgUrl = getCloudinaryUrlByFileName('user.jpeg') ?? '/user.jpeg';
+const userImgUrl =
+  "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777322495/DSC00421.JPG_enbvo3.jpg";
 
 const AboutSection = () => {
   return (
