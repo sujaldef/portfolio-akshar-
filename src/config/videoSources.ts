@@ -4,13 +4,13 @@ export interface PortfolioVideoItem {
   category: string;
 }
 
-const videoModules = import.meta.glob<{ default: string }>(
+const videoModules = import.meta.glob<string>(
   '../assets/portfolio data/**/*.mp4',
   {
     eager: true,
     import: 'default',
-  }
-) as Record<string, string>;
+  },
+);
 
 const getVideoSrc = (filePath: string) => {
   const src = videoModules[filePath];
@@ -58,7 +58,7 @@ const portfolioVideoDefinitions = [
   },
   {
     filePath:
-      '../assets/portfolio data/moonstone/aftermovie/moonstone_aftermovie.mp4', 
+      '../assets/portfolio data/moonstone/aftermovie/moonstone_aftermovie.mp4',
     title: 'Moonstone Aftermovie',
     category: 'Moonstone',
   },
