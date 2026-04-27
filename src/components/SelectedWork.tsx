@@ -2,7 +2,7 @@ import { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react';
 
-import bandhavgarhVideo from '@/assets/Bandhavgarh.mp4';
+import bandhavgarhVideo from '@/assets/bandhavgarh.mp4';
 import f1 from '@/assets/f1.mp4';
 import muntazir from '@/assets/Muntazir.mp4';
 
