@@ -67,7 +67,9 @@ const resolveSpecifierToProjectPath = (specifier, importerProjectPath) => {
 
   if (specifier.startsWith('./') || specifier.startsWith('../')) {
     const importerDir = path.posix.dirname(importerProjectPath);
-    const resolved = path.posix.normalize(path.posix.join(importerDir, specifier));
+    const resolved = path.posix.normalize(
+      path.posix.join(importerDir, specifier),
+    );
     return toPosix(resolved);
   }
 

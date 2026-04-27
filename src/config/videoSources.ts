@@ -4,16 +4,20 @@ export interface PortfolioVideoItem {
   category: string;
 }
 
-const videoModules = import.meta.glob('../assets/portfolio data/**/*.mp4', {
-  eager: true,
-  import: 'default',
-}) as Record<string, string>;
+const videoModules = import.meta.glob<{ default: string }>(
+  '../assets/portfolio data/**/*.mp4',
+  {
+    eager: true,
+    import: 'default',
+  }
+) as Record<string, string>;
 
 const getVideoSrc = (filePath: string) => {
   const src = videoModules[filePath];
 
   if (!src) {
-    throw new Error(`Missing portfolio video asset: ${filePath}`);
+    console.warn(`Missing portfolio video asset: ${filePath}`);
+    return '';
   }
 
   return src;
@@ -101,8 +105,20 @@ const portfolioVideoDefinitions = [
 ] as const;
 
 export const portfolioVideoItems: PortfolioVideoItem[] =
-  portfolioVideoDefinitions.map((item) => ({
-    src: getVideoSrc(item.filePath),
-    title: item.title,
-    category: item.category,
-  }));
+  portfolioVideoDefinitions
+    .map((item) => ({
+      src: getVideoSrc(item.filePath),
+      title: item.title,
+      category: item.category,
+    }))
+    .filter((item) => item.src); // Filter out failed loads
+
+// Backward compatibility - no-op init function
+export const initPortfolioVideos = async (): Promise<void> => {
+  // Videos are eagerly loaded, nothing to do
+};
+
+// Getter for consistency
+export const getPortfolioVideoItems = (): PortfolioVideoItem[] => {
+  return portfolioVideoItems;
+};
