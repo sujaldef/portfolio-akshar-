@@ -1,5 +1,5 @@
 import { getCloudinaryUrlByFileName } from '@/utils/cloudinary-urls';
-import user from "@/data/user.jpeg";
+
 const heroBg = getCloudinaryUrlByFileName('hero_ak.png') ?? '';
 
 const AboutSection = () => {
@@ -42,7 +42,7 @@ const AboutSection = () => {
         {/* IMAGE */}
         <div className="relative aspect-[5/8] w-full max-w-sm mx-auto overflow-hidden">
   <img
-    src={user}
+    src="/user.jpeg"
     alt="Akshar Ananya"
     className="w-full h-full object-cover"
     loading="lazy"
