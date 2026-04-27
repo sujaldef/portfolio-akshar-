@@ -50,7 +50,19 @@ export const featuredVideoSources = {
 // AFTER (Cloudinary URLs - works everywhere)
 // ============================================
 
-import { getCloudinaryUrl, getVideoThumbnail } from '@/utils/cloudinary-urls';
+const CLOUDINARY_CLOUD_NAME = 'dmng0pqkx';
+
+const getCloudinaryUrl = (publicId: string) => {
+  return `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/video/upload/${publicId}.mp4`;
+};
+
+const getVideoThumbnail = (
+  publicId: string,
+  width: number = 400,
+  height: number = 225,
+) => {
+  return `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/video/upload/w_${width},h_${height},c_fill,g_auto/${publicId}.jpg`;
+};
 
 export interface PortfolioVideoItem {
   src: string;
@@ -162,11 +174,11 @@ export const portfolioVideoItems: PortfolioVideoItem[] =
 
 /*
 // In your React component:
-import { getVideoThumbnail } from '@/utils/cloudinary-urls';
 import { portfolioVideoItems } from '@/config/videoSources';
 
 export const VideoCard = ({ item }: { item: PortfolioVideoItem }) => {
-  const thumbnail = getVideoThumbnail(item.src.split('/').pop(), 400, 225);
+  const publicId = item.src.replace(/^.*\/upload\//, '').replace(/\.[^.]+$/, '');
+  const thumbnail = getVideoThumbnail(publicId, 400, 225);
 
   return (
     <div>

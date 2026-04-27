@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
-import logo from "@/assets/logo_dot.png";
+import { getCloudinaryUrlByFileName } from '@/utils/cloudinary-urls';
+
+const logo = getCloudinaryUrlByFileName('logo_dot.png') ?? '';
 const navItems = [
   { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },

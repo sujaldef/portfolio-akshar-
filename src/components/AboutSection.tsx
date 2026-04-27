@@ -1,4 +1,6 @@
-import heroBg from "@/assets/hero_ak.png";
+import { getCloudinaryUrlByFileName } from '@/utils/cloudinary-urls';
+
+const heroBg = getCloudinaryUrlByFileName('hero_ak.png') ?? '';
 
 const AboutSection = () => {
   return (

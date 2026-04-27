@@ -1,4 +1,6 @@
-import { portfolioVideoItems } from '@/config/videoSources';
+import {
+  getCloudinaryMediaEntries,
+} from '@/utils/cloudinary-urls';
 
 export type PortfolioMediaType = 'photo' | 'video';
 
@@ -9,7 +11,8 @@ export interface PortfolioMediaItem {
   title: string;
 }
 
-const IMAGE_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp']);
+const IMAGE_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp']);
+const VIDEO_EXTENSIONS = new Set(['mp4', 'webm', 'mov', 'avi', 'mkv', 'flv']);
 
 const toTitleCase = (value: string) => {
   const normalized = value.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -57,36 +60,25 @@ const getTitleFromPath = (filePath: string) => {
 };
 
 export const loadPortfolioMedia = (): PortfolioMediaItem[] => {
-  const mediaModules = import.meta.glob<string>(
-    '../assets/portfolio data/**/*.{jpg,jpeg,png,webp}',
-    {
-      eager: true,
-      import: 'default',
-    },
-  );
+  const mediaItems = getCloudinaryMediaEntries()
+    .map((entry) => {
+      const localPath = entry.localPath ?? entry.fileName ?? '';
+      const fileName = entry.fileName ?? '';
+      const type = getTypeFromPath(localPath) ?? (
+        VIDEO_EXTENSIONS.has(getExtension(fileName)) ? 'video' : null
+      );
 
-  const imageItems = Object.entries(mediaModules)
-    .map(([filePath, src]) => {
-      const type = getTypeFromPath(filePath);
       if (!type) return null;
 
       return {
-        src,
+        src: entry.url,
         type,
-        category: getCategoryFromPath(filePath),
-        title: getTitleFromPath(filePath),
+        category: getCategoryFromPath(localPath),
+        title: getTitleFromPath(localPath),
       } satisfies PortfolioMediaItem;
     })
-    .filter((item): item is PortfolioMediaItem => Boolean(item));
+    .filter((item): item is PortfolioMediaItem => Boolean(item))
+    .sort((a, b) => a.title.localeCompare(b.title));
 
-  const videoItems: PortfolioMediaItem[] = portfolioVideoItems.map((item) => ({
-    src: item.src,
-    type: 'video',
-    category: item.category,
-    title: item.title,
-  }));
-
-  const mediaItems = [...imageItems, ...videoItems];
-
-  return mediaItems.sort((a, b) => a.title.localeCompare(b.title));
+  return mediaItems;
 };

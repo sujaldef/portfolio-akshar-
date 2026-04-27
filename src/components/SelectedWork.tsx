@@ -1,39 +1,34 @@
 import { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react';
+import {
+  getCloudinaryUrlByFileName,
+} from '@/utils/cloudinary-urls';
 
-import bandhavgarhVideo from '@/assets/bandhavgarh.mp4';
-import f1 from '@/assets/f1.mp4';
-import muntazir from '@/assets/Muntazir.mp4';
-
-import cover2 from '@/assets/f1.png';
-import cover3 from '@/assets/card_bandhav.png';
-
-import cover1 from '@/assets/muntazir.png';
 const featured = [
   {
     id: 1,
     title: 'A6',
     category: 'Fashion Shoot',
     year: '2025',
-    video: muntazir,
-    cover: cover1,
+    video: getCloudinaryUrlByFileName('A6.mp4') ?? '',
+    cover: getCloudinaryUrlByFileName('muntazir.png') ?? '',
   },
   {
     id: 2,
     title: 'Bandhavgarh Ad New',
     category: 'Wildlife',
     year: '2024',
-    video: f1,
-    cover: cover2,
+    video: getCloudinaryUrlByFileName('bandhavgarh ad new.mp4') ?? '',
+    cover: getCloudinaryUrlByFileName('f1.png') ?? '',
   },
   {
     id: 3,
     title: 'Ifpc Promotion',
     category: 'Typgraphy',
     year: '2024',
-    video: bandhavgarhVideo,
-    cover: cover3,
+    video: getCloudinaryUrlByFileName('ifpc promotion.mp4') ?? '',
+    cover: getCloudinaryUrlByFileName('card_bandhav.png') ?? '',
   },
 ];
 
