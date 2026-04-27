@@ -1,5 +1,4 @@
-import baseUploadResults from '../../cloudinary-upload-results.json';
-import retryUploadResults from '../../cloudinary-retry-results.json';
+import cloudinaryUrlMap from '../../cloudinary-urls.json';
 
 export type CloudinaryMediaType = 'image' | 'video';
 
@@ -11,76 +10,62 @@ export interface CloudinaryMediaItem {
   type: CloudinaryMediaType;
 }
 
-interface CloudinaryUploadRecord {
-  fileName?: string;
-  localPath?: string;
-  publicId: string;
-  url: string;
-  resourceType?: string;
-}
+type CloudinaryUrlMap = Record<string, string>;
 
 const toPosix = (value: string) => value.replace(/\\/g, '/');
 
-const toOriginalPath = (localPath?: string) => {
-  if (!localPath) return '';
+const getExtension = (value: string) => {
+  const normalized = toPosix(value);
+  const lastDotIndex = normalized.lastIndexOf('.');
 
-  const normalized = toPosix(localPath);
-  const marker = '/src/portfolio data/';
-  const markerIndex = normalized.toLowerCase().indexOf(marker);
-
-  if (markerIndex < 0) {
+  if (lastDotIndex < 0) {
     return '';
   }
 
-  return normalized.slice(markerIndex + 1);
+  return normalized.slice(lastDotIndex).toLowerCase();
 };
 
-const toMediaType = (value?: string): CloudinaryMediaType | null => {
-  if (value === 'image' || value === 'video') {
-    return value;
+const getMediaTypeFromPath = (
+  originalPath: string,
+): CloudinaryMediaType | null => {
+  const ext = getExtension(originalPath);
+
+  if (['.mp4', '.webm', '.mov', '.avi', '.mkv', '.flv'].includes(ext)) {
+    return 'video';
+  }
+
+  if (['.jpg', '.jpeg', '.png', '.webp'].includes(ext)) {
+    return 'image';
   }
 
   return null;
 };
 
+const getOriginalName = (originalPath: string) => {
+  const normalized = toPosix(originalPath);
+  return normalized.substring(normalized.lastIndexOf('/') + 1);
+};
+
 const buildMediaItems = (): CloudinaryMediaItem[] => {
-  const uploads = [
-    ...(baseUploadResults as CloudinaryUploadRecord[]),
-    ...(retryUploadResults as CloudinaryUploadRecord[]),
-  ];
+  return Object.entries(cloudinaryUrlMap as CloudinaryUrlMap)
+    .map(([originalPath, cloudinaryUrl]) => {
+      const normalizedPath = toPosix(originalPath);
+      const type = getMediaTypeFromPath(normalizedPath);
 
-  const seen = new Set<string>();
+      if (!type) {
+        return null;
+      }
 
-  return uploads.reduce<CloudinaryMediaItem[]>((items, upload) => {
-    const type = toMediaType(upload.resourceType);
-
-    if (!type) {
-      return items;
-    }
-
-    const originalPath = toOriginalPath(upload.localPath);
-
-    if (!originalPath) {
-      return items;
-    }
-
-    const dedupeKey = `${upload.publicId}|${type}`;
-
-    if (seen.has(dedupeKey)) {
-      return items;
-    }
-
-    seen.add(dedupeKey);
-    items.push({
-      originalName: upload.fileName ?? originalPath.split('/').pop() ?? '',
-      originalPath,
-      cloudinaryPublicId: upload.publicId,
-      cloudinaryUrl: upload.url,
-      type,
-    });
-
-    return items;
-  }, []);
+      return {
+        originalName: getOriginalName(normalizedPath),
+        originalPath: normalizedPath,
+        cloudinaryPublicId: normalizedPath.replace(/\.[^.]+$/, ''),
+        cloudinaryUrl,
+        type,
+      } satisfies CloudinaryMediaItem;
+    })
+    .filter((item): item is CloudinaryMediaItem => item !== null)
+    .sort((a, b) => a.originalPath.localeCompare(b.originalPath));
 };
 
 export const cloudinaryMediaItems = buildMediaItems();
@@ -126,15 +111,13 @@ export const getCloudinaryUrlByOriginalPath = (originalPath: string) =>
 export const getCloudinaryUrlByPublicId = (publicId: string) =>
   getCloudinaryItemByPublicId(publicId)?.cloudinaryUrl ?? null;
 
-// 🔥 SINGLE SOURCE OF TRUTH: Get all media entries for loadPortfolioMedia
 export const getCloudinaryMediaEntries = (): Array<{
   originalPath: string;
   cloudinaryUrl: string;
   type: CloudinaryMediaType;
-}> => {
-  return cloudinaryMediaItems.map((item) => ({
+}> =>
+  cloudinaryMediaItems.map((item) => ({
     originalPath: item.originalPath,
     cloudinaryUrl: item.cloudinaryUrl,
     type: item.type,
   }));
-};
