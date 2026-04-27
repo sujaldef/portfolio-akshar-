@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Local-only portfolio source media
+src/portfolio data/
+
+# Raw upload outputs are regenerated locally
+cloudinary-upload-results.json
+cloudinary-retry-results.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

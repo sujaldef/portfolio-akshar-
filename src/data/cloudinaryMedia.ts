@@ -25,7 +25,7 @@ const toOriginalPath = (localPath?: string) => {
   if (!localPath) return '';
 
   const normalized = toPosix(localPath);
-  const marker = '/src/assets/';
+  const marker = '/src/portfolio data/';
   const markerIndex = normalized.toLowerCase().indexOf(marker);
 
   if (markerIndex < 0) {
@@ -125,3 +125,16 @@ export const getCloudinaryUrlByOriginalPath = (originalPath: string) =>
 
 export const getCloudinaryUrlByPublicId = (publicId: string) =>
   getCloudinaryItemByPublicId(publicId)?.cloudinaryUrl ?? null;
+
+// 🔥 SINGLE SOURCE OF TRUTH: Get all media entries for loadPortfolioMedia
+export const getCloudinaryMediaEntries = (): Array<{
+  originalPath: string;
+  cloudinaryUrl: string;
+  type: CloudinaryMediaType;
+}> => {
+  return cloudinaryMediaItems.map((item) => ({
+    originalPath: item.originalPath,
+    cloudinaryUrl: item.cloudinaryUrl,
+    type: item.type,
+  }));
+};

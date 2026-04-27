@@ -17,43 +17,35 @@ const ProjectsGallery = () => {
   const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH_SIZE);
 
   const mediaItems = useMemo(() => loadPortfolioMedia(), []);
+
   const categories = useMemo(() => {
-    const discovered = new Set(
-      mediaItems.map((item) => {
-        let name = item.category.toLowerCase();
+    // Define canonical category order
+    // (categories are already normalized from loadPortfolioMedia.ts)
+    const canonicalOrder = [
+      'Events',
+      'Fashion',
+      'Typography',
+      'Wildlife',
+      'Cafe',
+    ];
 
-        if (name === 'typgraphy') return 'typography';
-        if (name === 'moonstone') return 'events';
+    // Get unique categories from current media items
+    const presentCategories = new Set(mediaItems.map((m) => m.category));
 
-        return name;
-      }),
-    );
+    // Filter to only categories that have media
+    let categoryList = canonicalOrder.filter((c) => presentCategories.has(c));
 
-    let categoryList = Array.from(discovered).sort();
-
-    // 🔥 Filter categories based on selected tab - for Photos exclude certain categories
+    // For Photos filter: exclude Wildlife and Typography
     if (filter === 'Photos') {
       categoryList = categoryList.filter(
-        (cat) => !['wildlife', 'typography'].includes(cat),
+        (c) => !['Wildlife', 'Typography'].includes(c),
       );
     }
 
     return ['All', ...categoryList];
   }, [mediaItems, filter]);
-
   const filteredItems = useMemo(() => {
     return mediaItems.filter((item) => {
-      // Normalize category naming
-      let categoryName = item.category.toLowerCase();
-
-      if (categoryName === 'typgraphy') {
-        categoryName = 'typography';
-      }
-
-      if (categoryName === 'moonstone') {
-        categoryName = 'events';
-      }
-
       const typeMatch =
         filter === 'All'
           ? true
@@ -61,16 +53,16 @@ const ProjectsGallery = () => {
             ? item.type === 'photo'
             : item.type === 'video';
 
-      // 🚫 Custom restriction for Photos tab
-      const blockPhotosCategories = ['wildlife', 'typography'];
+      // 🚫 block categories in Photos tab
+      const blockPhotosCategories = ['Wildlife', 'Typography'];
 
       const categoryAllowedInPhotos =
         filter === 'Photos'
-          ? !blockPhotosCategories.includes(categoryName)
+          ? !blockPhotosCategories.includes(item.category)
           : true;
 
       const categoryMatch =
-        category === 'All' ? true : categoryName === category.toLowerCase();
+        category === 'All' ? true : item.category === category;
 
       return typeMatch && categoryMatch && categoryAllowedInPhotos;
     });
@@ -90,7 +82,7 @@ const ProjectsGallery = () => {
       nextFilter === 'Photos' &&
       ['wildlife', 'typography'].includes(category.toLowerCase())
     ) {
-      setCategory('events'); // or 'All' if you prefer
+      setCategory('Events'); // or 'All' if you prefer
     }
   };
 

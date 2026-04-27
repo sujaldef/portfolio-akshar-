@@ -3,7 +3,8 @@ import { Menu, X } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { getCloudinaryUrlByFileName } from '@/utils/cloudinary-urls';
 
-const logo = getCloudinaryUrlByFileName('logo_dot.png') ?? '';
+const logo =
+  'https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306818/portfolio/portfolio/logo_dot.png';
 const navItems = [
   { label: 'Work', href: '/#work' },
   { label: 'About', href: '/#about' },

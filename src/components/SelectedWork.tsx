@@ -1,32 +1,37 @@
 import { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react';
-import { getCloudinaryUrlByFileName } from '@/utils/cloudinary-urls';
-const VIDEO_STOP_EVENT = "pause-all-videos";
+// Using hard-coded Cloudinary URLs
+const VIDEO_STOP_EVENT = 'pause-all-videos';
 const featured = [
   {
     id: 1,
     title: 'Muntazir',
     category: 'Fashion Shoot',
     year: '2026',
-    video: getCloudinaryUrlByFileName('muntazir.mp4') ?? '',
-    cover: getCloudinaryUrlByFileName('muntazir.png') ?? '',
+    video:
+      'https://res.cloudinary.com/dmng0pqkx/video/upload/v1777306821/portfolio/portfolio/Muntazir.mp4',
+    cover:
+      'https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306824/portfolio/portfolio/muntazir.png',
   },
   {
     id: 2,
     title: 'f1 campaign',
     category: 'Commercial',
     year: '2026',
-    video: getCloudinaryUrlByFileName('f1.mp4') ?? '',
-    cover: getCloudinaryUrlByFileName('f1.png') ?? '',
+    video: 'https://res.cloudinary.com/dmng0pqkx/video/upload/v1777306811/portfolio/portfolio/f1.mp4',
+    cover:
+      'https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306814/portfolio/portfolio/f1.png',
   },
   {
     id: 3,
     title: 'bandhavgarh',
     category: 'Wildlife',
     year: '2025',
-    video: getCloudinaryUrlByFileName('beauty.mp4') ?? '',
-    cover: getCloudinaryUrlByFileName('card_bandhav.png') ?? '',
+    video:
+      'https://res.cloudinary.com/dmng0pqkx/video/upload/v1777307034/portfolio/portfolio/portfolio%20data/wildlife/beauty.mp4',
+    cover:
+      'https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306808/portfolio/portfolio/card_bandhav.png',
   },
 ];
 
@@ -65,80 +70,80 @@ const VideoCard = ({ item }: { item: any }) => {
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
-const togglePlay = () => {
-  const v = videoRef.current;
-  if (!v) return;
-
-  if (!shouldLoad) {
-    setShouldLoad(true);
-    return;
-  }
-
-  if (v.paused) {
-    // 🔥 pause all other videos
-    window.dispatchEvent(new Event(VIDEO_STOP_EVENT));
-
-    v.muted = false;
-    setIsMuted(false);
-
-    v.play()
-      .then(() => {
-        setIsPlaying(true);
-      })
-      .catch((err) => console.log(err));
-  } else {
-    v.pause();
-    v.muted = true;
-    setIsMuted(true);
-    setIsPlaying(false);
-  }
-};
-useEffect(() => {
-  const handleStop = () => {
+  const togglePlay = () => {
     const v = videoRef.current;
     if (!v) return;
 
-    v.pause();
-    v.muted = true;
-    setIsMuted(true);
-    setIsPlaying(false);
+    if (!shouldLoad) {
+      setShouldLoad(true);
+      return;
+    }
+
+    if (v.paused) {
+      // 🔥 pause all other videos
+      window.dispatchEvent(new Event(VIDEO_STOP_EVENT));
+
+      v.muted = false;
+      setIsMuted(false);
+
+      v.play()
+        .then(() => {
+          setIsPlaying(true);
+        })
+        .catch((err) => console.log(err));
+    } else {
+      v.pause();
+      v.muted = true;
+      setIsMuted(true);
+      setIsPlaying(false);
+    }
   };
+  useEffect(() => {
+    const handleStop = () => {
+      const v = videoRef.current;
+      if (!v) return;
 
-  window.addEventListener(VIDEO_STOP_EVENT, handleStop);
+      v.pause();
+      v.muted = true;
+      setIsMuted(true);
+      setIsPlaying(false);
+    };
 
-  return () => {
-    window.removeEventListener(VIDEO_STOP_EVENT, handleStop);
-  };
-}, []);
-useEffect(() => {
-  if (!containerRef.current) return;
+    window.addEventListener(VIDEO_STOP_EVENT, handleStop);
 
-  const el = containerRef.current;
+    return () => {
+      window.removeEventListener(VIDEO_STOP_EVENT, handleStop);
+    };
+  }, []);
+  useEffect(() => {
+    if (!containerRef.current) return;
 
-  const obs = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const v = videoRef.current;
-        if (!v) return;
+    const el = containerRef.current;
 
-        if (entry.isIntersecting) {
-          setShouldLoad(true);
-        } else {
-          // 🔥 OUT OF VIEW → pause  + mute
-          v.pause();
-          v.muted = true;
-          setIsMuted(true);
-          setIsPlaying(false);
-        }
-      });
-    },
-    { threshold: 0.4 }
-  );
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const v = videoRef.current;
+          if (!v) return;
 
-  obs.observe(el);
+          if (entry.isIntersecting) {
+            setShouldLoad(true);
+          } else {
+            // 🔥 OUT OF VIEW → pause  + mute
+            v.pause();
+            v.muted = true;
+            setIsMuted(true);
+            setIsPlaying(false);
+          }
+        });
+      },
+      { threshold: 0.4 },
+    );
 
-  return () => obs.disconnect();
-}, []);
+    obs.observe(el);
+
+    return () => obs.disconnect();
+  }, []);
   const toggleMute = () => {
     const v = videoRef.current;
     if (!v) return;
@@ -148,10 +153,10 @@ useEffect(() => {
 
   return (
     <div
-  ref={containerRef}
-  onClick={togglePlay}
-  className="project-card group relative mx-auto w-full max-w-6xl overflow-hidden cursor-pointer"
->
+      ref={containerRef}
+      onClick={togglePlay}
+      className="project-card group relative mx-auto w-full max-w-6xl overflow-hidden cursor-pointer"
+    >
       <video
         ref={videoRef}
         poster={item.cover}
@@ -242,4 +247,3 @@ const SelectedWork = () => {
 };
 
 export default SelectedWork;
-

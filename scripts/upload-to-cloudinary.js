@@ -119,22 +119,22 @@ const uploadAllFiles = async () => {
   try {
     validateEnv();
 
-    const assetsPath = path.join(PROJECT_ROOT, 'src', 'assets');
+    const portfolioDataPath = path.join(PROJECT_ROOT, 'src', 'portfolio data');
 
-    if (!fs.existsSync(assetsPath)) {
-      console.error(`❌ Assets folder not found: ${assetsPath}`);
+    if (!fs.existsSync(portfolioDataPath)) {
+      console.error(`❌ Portfolio data folder not found: ${portfolioDataPath}`);
       process.exit(1);
     }
 
     console.log('🚀 Starting Cloudinary upload...');
-    console.log(`📁 Source: ${assetsPath}`);
+    console.log(`📁 Source: ${portfolioDataPath}`);
     console.log(`☁️  Cloud: ${process.env.CLOUDINARY_CLOUD_NAME}`);
     console.log('━'.repeat(60));
 
-    const files = getAllFiles(assetsPath);
+    const files = getAllFiles(portfolioDataPath);
 
     if (files.length === 0) {
-      console.warn('⚠️  No files found in assets folder');
+      console.warn('⚠️  No files found in portfolio data folder');
       process.exit(0);
     }
 
@@ -145,7 +145,7 @@ const uploadAllFiles = async () => {
     let failureCount = 0;
 
     for (const file of files) {
-      const result = await uploadFile(file, assetsPath);
+      const result = await uploadFile(file, portfolioDataPath);
       if (result) {
         results.push(result);
         successCount++;
@@ -173,15 +173,18 @@ const uploadAllFiles = async () => {
     fs.writeFileSync(resultsFile, JSON.stringify(results, null, 2));
     console.log(`\n💾 Results saved to: ${resultsFile}`);
 
-    // Generate URL mapping for frontend use
-    const urlMapping = {};
+    // Generate clean path→URL mapping for frontend (originalPath → cloudinaryUrl)
+    const pathMapping = {};
     results.forEach((item) => {
-      urlMapping[item.publicId] = item.url;
+      // Store relative path from portfolio data as key
+      const relativePath = path.relative(portfolioDataPath, item.localPath);
+      const posixPath = relativePath.replace(/\\/g, '/');
+      pathMapping[`portfolio data/${posixPath}`] = item.url;
     });
 
     const mappingFile = path.join(PROJECT_ROOT, 'cloudinary-urls.json');
-    fs.writeFileSync(mappingFile, JSON.stringify(urlMapping, null, 2));
-    console.log(`🔗 URL mapping saved to: ${mappingFile}`);
+    fs.writeFileSync(mappingFile, JSON.stringify(pathMapping, null, 2));
+    console.log(`🔗 Path→URL mapping saved to: ${mappingFile}`);
 
     console.log('\n✨ Upload completed!');
   } catch (error) {

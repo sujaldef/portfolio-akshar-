@@ -1,6 +1,6 @@
 import { getCloudinaryUrlByFileName } from '@/utils/cloudinary-urls';
 
-const heroBg = getCloudinaryUrlByFileName('hero_ak.png') ?? '';
+const heroBg = 'https://res.cloudinary.com/dmng0pqkx/image/upload/v1777307747/portfolio/portfolio/hero_ak.webp';
 
 const HeroSection = () => {
   return (
@@ -8,7 +8,7 @@ const HeroSection = () => {
       <img
         src={heroBg}
         alt="Filmmaker at golden hour"
-        className="absolute inset-0 w-full h-full object-cover animate-fade-slow"
+        className="absolute inset-0 w-full h-full object-cover object-[65%_center] md:object-center animate-fade-slow"
       />
       <div className="cinema-overlay absolute inset-0" />
 
@@ -18,13 +18,13 @@ const HeroSection = () => {
         </p>
         <h1 className="heading-display text-4xl md:text-7xl lg:text-8xl text-foreground leading-[0.95] animate-reveal-up-delay">
           Every frame
-          <br />
-          tells a story
+<br />
+with intent
         </h1>
         <p className="mt-6 max-w-md text-muted-foreground text-sm md:text-base leading-relaxed animate-reveal-up-delay-2">
-          Crafting cinematic narratives through lens and light.
-          <br className="hidden md:block" />
-          Based in Los Angeles.
+         Crafting cinematic narratives through lens and light.
+<br className="hidden md:block" />
+Director of Photography, Photographer & Editor with 5+ years of experience.
         </p>
       </div>
 

@@ -74,7 +74,14 @@ const ContactSection = () => {
               aksharananyashrivastava@gmail.com
             </span>
           </a>
-
+<a
+  href="https://drive.google.com/drive/folders/1f3PHKsOLDFSJt07iB74nYoBcTw6he_ON"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="mt-6 inline-block text-xs uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors"
+>
+  Access Full Portfolio →
+</a>
           {/* SOCIAL */}
           <div className="flex gap-6 mt-12">
             <a
