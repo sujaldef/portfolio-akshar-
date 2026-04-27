@@ -17,39 +17,84 @@ const ProjectsGallery = () => {
   const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH_SIZE);
 
   const mediaItems = useMemo(() => loadPortfolioMedia(), []);
+const categories = useMemo(() => {
+  const discovered = new Set(
+    mediaItems.map((item) => {
+      let name = item.category.toLowerCase();
 
-  const categories = useMemo(() => {
-    const discovered = new Set(mediaItems.map((item) => item.category));
-    return [
-      'All',
-      ...Array.from(discovered).sort((a, b) => a.localeCompare(b)),
-    ];
-  }, [mediaItems]);
+      if (name === 'typgraphy') return 'typography';
+      if (name === 'moonstone') return 'events';
 
-  const filteredItems = useMemo(() => {
-    return mediaItems.filter((item) => {
-      const typeMatch =
-        filter === 'All'
-          ? true
-          : filter === 'Photos'
-            ? item.type === 'photo'
-            : item.type === 'video';
-      const categoryMatch =
-        category === 'All' ? true : item.category === category;
-      return typeMatch && categoryMatch;
-    });
-  }, [mediaItems, filter, category]);
+      return name;
+    })
+  );
 
+  let categoryList = Array.from(discovered).sort();
+
+  // 🔥 Filter categories based on selected tab - for Photos exclude certain categories
+  if (filter === 'Photos') {
+    categoryList = categoryList.filter(
+      (cat) => !['wildlife', 'typography'].includes(cat)
+    );
+  }
+
+  return ['All', ...categoryList];
+}, [mediaItems, filter]);
+
+ const filteredItems = useMemo(() => {
+  return mediaItems.filter((item) => {
+    // Normalize category naming
+    let categoryName = item.category.toLowerCase();
+
+    if (categoryName === 'typgraphy') {
+      categoryName = 'typography';
+    }
+
+    if (categoryName === 'moonstone') {
+      categoryName = 'events';
+    }
+
+    const typeMatch =
+      filter === 'All'
+        ? true
+        : filter === 'Photos'
+        ? item.type === 'photo'
+        : item.type === 'video';
+
+    // 🚫 Custom restriction for Photos tab
+    const blockPhotosCategories = ['wildlife', 'typography'];
+
+    const categoryAllowedInPhotos =
+      filter === 'Photos'
+        ? !blockPhotosCategories.includes(categoryName)
+        : true;
+
+    const categoryMatch =
+      category === 'All'
+        ? true
+        : categoryName === category.toLowerCase();
+
+    return typeMatch && categoryMatch && categoryAllowedInPhotos;
+  });
+}, [mediaItems, filter, category]);
   const visibleItems = useMemo(() => {
     return filteredItems.slice(0, visibleCount);
   }, [filteredItems, visibleCount]);
 
   const hasMoreItems = visibleCount < filteredItems.length;
 
-  const updateFilter = (nextFilter: (typeof filters)[number]) => {
-    setFilter(nextFilter);
-    setVisibleCount(INITIAL_BATCH_SIZE);
-  };
+const updateFilter = (nextFilter: (typeof filters)[number]) => {
+  setFilter(nextFilter);
+  setVisibleCount(INITIAL_BATCH_SIZE);
+
+  // 🔥 Reset category if invalid for Photos
+  if (
+    nextFilter === 'Photos' &&
+    ['wildlife', 'typography'].includes(category.toLowerCase())
+  ) {
+    setCategory('events'); // or 'All' if you prefer
+  }
+};
 
   const updateCategory = (nextCategory: string) => {
     setCategory(nextCategory);
@@ -103,18 +148,7 @@ const ProjectsGallery = () => {
             ))}
           </div>
 
-          <select
-            value={category}
-            onChange={(event) => updateCategory(event.target.value)}
-            className="border border-neutral-700 bg-black px-3 py-2 text-sm"
-            aria-label="Filter by category"
-          >
-            {categories.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+         
         </div>
       </div>
 

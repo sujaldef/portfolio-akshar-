@@ -54,12 +54,12 @@ const portfolioVideoDefinitions = [
   {
     fileName: 'ifpc promotion.mp4',
     title: 'Ifpc Promotion',
-    category: 'Typgraphy',
+    category: 'Typography',
   },
   {
     fileName: 'tedx date reveal bars.mp4',
     title: 'Tedx Date Reveal Bars',
-    category: 'Typgraphy',
+    category: 'Typography',
   },
   {
     fileName: 'bandhavgarh ad new.mp4',

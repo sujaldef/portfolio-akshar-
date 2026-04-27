@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, Instagram, Youtube, Send } from "lucide-react";
+import { Mail, Instagram, Send } from "lucide-react";
 
 const ContactSection = () => {
   const [form, setForm] = useState({
@@ -19,7 +19,7 @@ const ContactSection = () => {
     try {
       setLoading(true);
 
-      const res = await fetch("http://localhost:5000/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -43,7 +43,10 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 px-6 md:px-16 border-t border-border">
+    <section
+      id="contact"
+      className="py-24 md:py-32 px-6 md:px-16 border-t border-border"
+    >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
 
         {/* LEFT SIDE */}
@@ -61,28 +64,27 @@ const ContactSection = () => {
             Available for freelance projects, collaborations, and commercial work.
           </p>
 
+          {/* EMAIL */}
           <a
-            href="mailto:hello@reelportfolio.com"
+            href="mailto:aksharananyashrivastava@gmail.com"
             className="inline-flex items-center gap-3 text-primary hover:text-foreground transition-colors duration-300"
           >
             <Mail size={18} />
             <span className="text-sm uppercase tracking-widest">
-              hello@reelportfolio.com
+              aksharananyashrivastava@gmail.com
             </span>
           </a>
 
+          {/* SOCIAL */}
           <div className="flex gap-6 mt-12">
-            {[{ icon: Instagram, href: "#" }, { icon: Youtube, href: "#" }].map(
-              ({ icon: Icon, href }, i) => (
-                <a
-                  key={i}
-                  href={href}
-                  className="w-10 h-10 border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-all"
-                >
-                  <Icon size={16} />
-                </a>
-              )
-            )}
+            <a
+              href="https://www.instagram.com/akshar.ananya?igsh=MTJsYnhwNWNxM3hpdg=="
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-all"
+            >
+              <Instagram size={16} />
+            </a>
           </div>
         </div>
 
