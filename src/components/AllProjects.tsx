@@ -1,20 +1,32 @@
-import { useState } from "react";
-import { Play, X } from "lucide-react";
-import video1 from "@/assets/bandhavgarh.mp4";
-import video2 from "@/assets/sports.mp4";
+import { useState } from 'react';
+import { Play, X } from 'lucide-react';
+import { featuredVideoSources } from '@/config/videoSources';
 
 const projects = [
-  { id: 1, title: "Dust & Gold", category: "Photos", video: video1, image: "https://via.placeholder.com/400x225?text=Dust+%26+Gold" },
-  { id: 4, title: "Nocturne", category: "Videos", video: video2, image: "https://via.placeholder.com/400x225?text=Nocturne" },
+  {
+    id: 1,
+    title: 'Bandhavgarh Ad New',
+    category: 'Photos',
+    video: featuredVideoSources.bandhavgarh,
+    image: 'https://via.placeholder.com/400x225?text=Bandhavgarh+Ad+New',
+  },
+  {
+    id: 4,
+    title: 'A6',
+    category: 'Videos',
+    video: featuredVideoSources.sports,
+    image: 'https://via.placeholder.com/400x225?text=A6',
+  },
 ];
 
-const filters = ["All", "Photos", "Videos"];
+const filters = ['All', 'Photos', 'Videos'];
 
 const AllProjects = () => {
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState('All');
   const [activeProject, setActiveProject] = useState<number | null>(null);
 
-  const filtered = filter === "All" ? projects : projects.filter((p) => p.category === filter);
+  const filtered =
+    filter === 'All' ? projects : projects.filter((p) => p.category === filter);
 
   return (
     <section id="projects" className="py-24 md:py-32 px-6 md:px-16">
@@ -30,8 +42,8 @@ const AllProjects = () => {
               onClick={() => setFilter(f)}
               className={`text-xs uppercase tracking-widest px-4 py-2 border transition-all duration-300 font-body ${
                 filter === f
-                  ? "border-primary text-primary bg-primary/5"
-                  : "border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
+                  ? 'border-primary text-primary bg-primary/5'
+                  : 'border-border text-muted-foreground hover:text-foreground hover:border-foreground/30'
               }`}
             >
               {f}
@@ -42,7 +54,11 @@ const AllProjects = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filtered.map((item) => (
-          <div key={item.id} className="project-card group" onClick={() => setActiveProject(item.id)}>
+          <div
+            key={item.id}
+            className="project-card group"
+            onClick={() => setActiveProject(item.id)}
+          >
             <img src={item.image} alt={item.title} loading="lazy" />
             <div className="project-info">
               <div className="flex items-center gap-2 mb-2">
@@ -50,8 +66,12 @@ const AllProjects = () => {
                   <Play size={10} className="text-primary ml-0.5" />
                 </div>
               </div>
-              <h4 className="font-display text-lg text-foreground">{item.title}</h4>
-              <span className="text-[11px] text-muted-foreground uppercase tracking-widest">{item.category}</span>
+              <h4 className="font-display text-lg text-foreground">
+                {item.title}
+              </h4>
+              <span className="text-[11px] text-muted-foreground uppercase tracking-widest">
+                {item.category}
+              </span>
             </div>
           </div>
         ))}
@@ -73,7 +93,9 @@ const AllProjects = () => {
               <p className="text-muted-foreground text-sm">
                 {projects.find((p) => p.id === activeProject)?.title}
               </p>
-              <p className="text-text-dim text-xs mt-1">Video player placeholder</p>
+              <p className="text-text-dim text-xs mt-1">
+                Video player placeholder
+              </p>
             </div>
           </div>
         </div>

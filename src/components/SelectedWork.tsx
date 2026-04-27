@@ -1,37 +1,39 @@
 import { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react';
-import video2 from '@/assets/bandhavgarh.mp4';
-import video1 from '@/assets/sports.mp4';
-import video3 from '@/assets/ifpc.mp4';
 
-import cover2 from '@/assets/card_bandhav.png';
-import cover1 from '@/assets/card_sport.png';
-import cover3 from '@/assets/card_ifpc.png';
 
+import bandhavgarhVideo from '@/assets/bandhavgarh.mp4';
+import f1 from '@/assets/f1.mp4';
+import muntazir from '@/assets/muntazir.mp4';
+
+import cover2 from '@/assets/f1.png';
+import cover3 from '@/assets/card_bandhav.png';
+
+import cover1 from '@/assets/muntazir.png';
 const featured = [
   {
     id: 1,
-    title: 'Dust & Gold',
-    category: 'Short Film',
+    title: 'A6',
+    category: 'Fashion Shoot',
     year: '2025',
-    video: video1,
+    video: muntazir,
     cover: cover1,
   },
   {
     id: 2,
-    title: 'Neon Drift',
-    category: 'Music Video',
+    title: 'Bandhavgarh Ad New',
+    category: 'Wildlife',
     year: '2024',
-    video: video2,
+    video: f1,
     cover: cover2,
   },
   {
     id: 3,
-    title: 'Above the Clouds',
-    category: 'Documentary',
+    title: 'Ifpc Promotion',
+    category: 'Typgraphy',
     year: '2024',
-    video: video3,
+    video: bandhavgarhVideo,
     cover: cover3,
   },
 ];
@@ -100,7 +102,7 @@ const VideoCard = ({ item }: { item: any }) => {
   return (
     <div
       ref={containerRef}
-      className="project-card relative overflow-hidden mx-auto w-[70%] group"
+      className="project-card group relative mx-auto w-full max-w-6xl overflow-hidden"
     >
       <video
         ref={videoRef}
@@ -109,7 +111,7 @@ const VideoCard = ({ item }: { item: any }) => {
         muted
         playsInline
         preload="none"
-        className="w-full h-80 md:h-[520px] object-cover transition duration-300"
+        className="aspect-video w-full object-cover transition duration-300"
         onEnded={() => setIsPlaying(false)}
         {...(shouldLoad ? { src: item.video } : {})}
       />
