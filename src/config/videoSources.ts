@@ -74,13 +74,14 @@ const portfolioVideoDefinitions = [
   },
 ] as const;
 
-export const portfolioVideoItems: PortfolioVideoItem[] = portfolioVideoDefinitions
-  .map((item) => ({
-    src: getVideoSrc(item.fileName),
-    title: item.title,
-    category: item.category,
-  }))
-  .filter((item) => item.src);
+export const portfolioVideoItems: PortfolioVideoItem[] =
+  portfolioVideoDefinitions
+    .map((item) => ({
+      src: getVideoSrc(item.fileName),
+      title: item.title,
+      category: item.category,
+    }))
+    .filter((item) => item.src);
 
 // Backward compatibility - no-op init function
 export const initPortfolioVideos = async (): Promise<void> => {

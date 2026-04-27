@@ -1,9 +1,7 @@
 import { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react';
-import {
-  getCloudinaryUrlByFileName,
-} from '@/utils/cloudinary-urls';
+import { getCloudinaryUrlByFileName } from '@/utils/cloudinary-urls';
 
 const featured = [
   {

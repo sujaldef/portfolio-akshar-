@@ -1,69 +1,60 @@
-import cloudinaryUrlMap from '../../cloudinary-urls.json';
-import cloudinaryUploadResults from '../../cloudinary-upload-results.json';
-import cloudinaryRetryResults from '../../cloudinary-retry-results.json';
+import {
+  cloudinaryImageItems,
+  cloudinaryMediaItems,
+  cloudinaryVideoItems,
+  getCloudinaryItemByFileName as lookupItemByFileName,
+  getCloudinaryItemByOriginalPath as lookupItemByOriginalPath,
+  getCloudinaryItemByPublicId as lookupItemByPublicId,
+  getCloudinaryUrlByFileName as lookupUrlByFileName,
+  getCloudinaryUrlByOriginalPath as lookupUrlByOriginalPath,
+  getCloudinaryUrlByPublicId as lookupUrlByPublicId,
+} from '@/data/cloudinaryMedia';
 
-type CloudinaryUrlMap = Record<string, string>;
+export const getCloudinaryUrl = (publicId: string) =>
+  lookupUrlByPublicId(publicId);
 
-export interface CloudinaryUploadResult {
-  fileName?: string;
-  localPath?: string;
-  publicId: string;
-  url: string;
-  resourceType?: string;
-  type?: string;
-  uploadedAt?: string;
-}
+export const getCloudinaryUrlByFileName = (fileName: string) =>
+  lookupUrlByFileName(fileName);
 
-const urlMap = cloudinaryUrlMap as CloudinaryUrlMap;
-const baseResults = cloudinaryUploadResults as CloudinaryUploadResult[];
-const retryResults = cloudinaryRetryResults as CloudinaryUploadResult[];
+export const getCloudinaryUrlByLocalPath = (localPath: string) =>
+  lookupUrlByOriginalPath(localPath);
 
-const normalizePath = (value: string) => value.replace(/\\/g, '/').toLowerCase();
+export const getCloudinaryUrlByOriginalPath = (originalPath: string) =>
+  lookupUrlByOriginalPath(originalPath);
 
-const mergedResults = [...baseResults, ...retryResults].reduce<
-  CloudinaryUploadResult[]
->((accumulator, item) => {
-  const duplicate = accumulator.find(
-    (existing) => normalizePath(existing.localPath ?? '') === normalizePath(item.localPath ?? ''),
-  );
+export const getCloudinaryUrlByPublicId = (publicId: string) =>
+  lookupUrlByPublicId(publicId);
 
-  if (!duplicate) {
-    accumulator.push(item);
-  }
-
-  return accumulator;
-}, []);
-
-export const getCloudinaryUrl = (publicId: string) => {
-  return urlMap[publicId] ?? null;
-};
-
-export const getCloudinaryUrlByFileName = (fileName: string) => {
-  const entry = mergedResults.find((item) => item.fileName === fileName);
-  return entry?.url ?? null;
-};
-
-export const getCloudinaryUrlByLocalPath = (localPath: string) => {
-  const normalizedLocalPath = normalizePath(localPath);
-  const entry = mergedResults.find(
-    (item) => normalizePath(item.localPath ?? '') === normalizedLocalPath,
-  );
-
-  return entry?.url ?? null;
-};
-
-export const getCloudinaryMediaEntries = () => mergedResults;
+export const getCloudinaryMediaEntries = () => cloudinaryMediaItems;
 
 export const getCloudinaryMediaByType = (resourceType: 'image' | 'video') =>
-  mergedResults.filter((item) => item.resourceType === resourceType);
+  resourceType === 'image' ? cloudinaryImageItems : cloudinaryVideoItems;
 
-export const getAllUrls = () => urlMap;
+export const getCloudinaryItemByFileName = (fileName: string) =>
+  lookupItemByFileName(fileName);
+
+export const getCloudinaryItemByOriginalPath = (originalPath: string) =>
+  lookupItemByOriginalPath(originalPath);
+
+export const getCloudinaryItemByPublicId = (publicId: string) =>
+  lookupItemByPublicId(publicId);
+
+export const getAllUrls = () =>
+  cloudinaryMediaItems.reduce<Record<string, string>>((accumulator, item) => {
+    accumulator[item.cloudinaryPublicId] = item.cloudinaryUrl;
+    return accumulator;
+  }, {});
 
 export default {
   getCloudinaryUrl,
   getCloudinaryUrlByFileName,
   getCloudinaryUrlByLocalPath,
+  getCloudinaryUrlByOriginalPath,
+  getCloudinaryUrlByPublicId,
   getCloudinaryMediaEntries,
   getCloudinaryMediaByType,
+  getCloudinaryItemByFileName,
+  getCloudinaryItemByOriginalPath,
+  getCloudinaryItemByPublicId,
   getAllUrls,
 };

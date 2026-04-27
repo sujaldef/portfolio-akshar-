@@ -1,6 +1,4 @@
-import {
-  getCloudinaryMediaEntries,
-} from '@/utils/cloudinary-urls';
+import { getCloudinaryMediaEntries } from '@/utils/cloudinary-urls';
 
 export type PortfolioMediaType = 'photo' | 'video';
 
@@ -11,9 +9,6 @@ export interface PortfolioMediaItem {
   title: string;
 }
 
-const IMAGE_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp']);
-const VIDEO_EXTENSIONS = new Set(['mp4', 'webm', 'mov', 'avi', 'mkv', 'flv']);
-
 const toTitleCase = (value: string) => {
   const normalized = value.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -23,20 +18,6 @@ const toTitleCase = (value: string) => {
     .split(' ')
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
-};
-
-const getExtension = (filePath: string) => {
-  const cleanPath = filePath.split('?')[0];
-  const extension = cleanPath.slice(cleanPath.lastIndexOf('.') + 1);
-  return extension.toLowerCase();
-};
-
-const getTypeFromPath = (filePath: string): PortfolioMediaType | null => {
-  const ext = getExtension(filePath);
-
-  if (IMAGE_EXTENSIONS.has(ext)) return 'photo';
-
-  return null;
 };
 
 const getCategoryFromPath = (filePath: string) => {
@@ -61,20 +42,15 @@ const getTitleFromPath = (filePath: string) => {
 
 export const loadPortfolioMedia = (): PortfolioMediaItem[] => {
   const mediaItems = getCloudinaryMediaEntries()
+    .filter((entry) => entry.originalPath.toLowerCase().includes('portfolio data/'))
     .map((entry) => {
-      const localPath = entry.localPath ?? entry.fileName ?? '';
-      const fileName = entry.fileName ?? '';
-      const type = getTypeFromPath(localPath) ?? (
-        VIDEO_EXTENSIONS.has(getExtension(fileName)) ? 'video' : null
-      );
-
-      if (!type) return null;
+      const type = entry.type === 'video' ? 'video' : 'photo';
 
       return {
-        src: entry.url,
+        src: entry.cloudinaryUrl,
         type,
-        category: getCategoryFromPath(localPath),
-        title: getTitleFromPath(localPath),
+        category: getCategoryFromPath(entry.originalPath),
+        title: getTitleFromPath(entry.originalPath),
       } satisfies PortfolioMediaItem;
     })
     .filter((item): item is PortfolioMediaItem => Boolean(item))
