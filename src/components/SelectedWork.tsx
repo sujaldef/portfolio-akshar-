@@ -2,7 +2,7 @@ import { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react';
 import { getCloudinaryUrlByFileName } from '@/utils/cloudinary-urls';
-
+const VIDEO_STOP_EVENT = "pause-all-videos";
 const featured = [
   {
     id: 1,
@@ -65,26 +65,80 @@ const VideoCard = ({ item }: { item: any }) => {
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
-  const togglePlay = () => {
+const togglePlay = () => {
+  const v = videoRef.current;
+  if (!v) return;
+
+  if (!shouldLoad) {
+    setShouldLoad(true);
+    return;
+  }
+
+  if (v.paused) {
+    // 🔥 pause all other videos
+    window.dispatchEvent(new Event(VIDEO_STOP_EVENT));
+
+    v.muted = false;
+    setIsMuted(false);
+
+    v.play()
+      .then(() => {
+        setIsPlaying(true);
+      })
+      .catch((err) => console.log(err));
+  } else {
+    v.pause();
+    v.muted = true;
+    setIsMuted(true);
+    setIsPlaying(false);
+  }
+};
+useEffect(() => {
+  const handleStop = () => {
     const v = videoRef.current;
     if (!v) return;
 
-    if (!shouldLoad) {
-      setShouldLoad(true);
-      return;
-    }
-
-    if (v.paused) {
-      v.play()
-        .then(() => {
-          setIsPlaying(true);
-        })
-        .catch((err) => console.log(err));
-    } else {
-      v.pause();
-      setIsPlaying(false);
-    }
+    v.pause();
+    v.muted = true;
+    setIsMuted(true);
+    setIsPlaying(false);
   };
+
+  window.addEventListener(VIDEO_STOP_EVENT, handleStop);
+
+  return () => {
+    window.removeEventListener(VIDEO_STOP_EVENT, handleStop);
+  };
+}, []);
+useEffect(() => {
+  if (!containerRef.current) return;
+
+  const el = containerRef.current;
+
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const v = videoRef.current;
+        if (!v) return;
+
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+        } else {
+          // 🔥 OUT OF VIEW → pause + mute
+          v.pause();
+          v.muted = true;
+          setIsMuted(true);
+          setIsPlaying(false);
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
+
+  obs.observe(el);
+
+  return () => obs.disconnect();
+}, []);
   const toggleMute = () => {
     const v = videoRef.current;
     if (!v) return;
@@ -94,9 +148,10 @@ const VideoCard = ({ item }: { item: any }) => {
 
   return (
     <div
-      ref={containerRef}
-      className="project-card group relative mx-auto w-full max-w-6xl overflow-hidden"
-    >
+  ref={containerRef}
+  onClick={togglePlay}
+  className="project-card group relative mx-auto w-full max-w-6xl overflow-hidden cursor-pointer"
+>
       <video
         ref={videoRef}
         poster={item.cover}
@@ -187,3 +242,4 @@ const SelectedWork = () => {
 };
 
 export default SelectedWork;
+

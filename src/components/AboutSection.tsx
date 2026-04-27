@@ -40,7 +40,7 @@ const AboutSection = () => {
         </div>
 
         {/* IMAGE */}
-        <div className="relative aspect-[6/8] w-full max-w-sm mx-auto overflow-hidden">
+        <div className="relative aspect-[5/8] w-full max-w-sm mx-auto overflow-hidden">
   <img
     src={user}
     alt="Akshar Ananya"

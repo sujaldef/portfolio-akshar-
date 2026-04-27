@@ -12,7 +12,7 @@ const MediaCard = ({ item, onOpen }: MediaCardProps) => {
   const containerRef = useRef<HTMLElement | null>(null);
   const [isMuted, setIsMuted] = useState(true);
   const [shouldLoad, setShouldLoad] = useState(false);
-
+const [isPlaying, setIsPlaying] = useState(false);
   useEffect(() => {
     if (item.type !== 'video' || !containerRef.current) return;
 
@@ -33,26 +33,27 @@ const MediaCard = ({ item, onOpen }: MediaCardProps) => {
     return () => observer.disconnect();
   }, [item.type]);
 
-  const handleMouseEnter = async () => {
-    if (item.type !== 'video' || !videoRef.current) return;
+const handleMouseEnter = () => {
+  const v = videoRef.current;
+  if (!v) return;
 
-    if (!shouldLoad) {
-      setShouldLoad(true);
-      return;
-    }
+  v.muted = false;
+  setIsMuted(false);
 
-    try {
-      await videoRef.current.play();
-    } catch {
-      // Ignore autoplay errors caused by browser policies.
-    }
-  };
+  v.play()
+    .then(() => setIsPlaying(true))
+    .catch(() => {});
+};
 
-  const handleMouseLeave = () => {
-    if (item.type !== 'video' || !videoRef.current) return;
+const handleMouseLeave = () => {
+  const v = videoRef.current;
+  if (!v) return;
 
-    videoRef.current.pause();
-  };
+  v.pause();
+  v.muted = true;
+  setIsMuted(true);
+  setIsPlaying(false);
+};
 
   const toggleSound = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
