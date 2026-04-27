@@ -1,0 +1,263 @@
+[
+  {
+    "fileName": "Bandhavgarh.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\Bandhavgarh.mp4",
+    "publicId": "portfolio/portfolio/Bandhavgarh",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777306805/portfolio/portfolio/Bandhavgarh.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:20:05.689Z"
+  },
+  {
+    "fileName": "card_bandhav.png",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\card_bandhav.png",
+    "publicId": "portfolio/portfolio/card_bandhav",
+    "url": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306808/portfolio/portfolio/card_bandhav.png",
+    "resourceType": "image",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:20:07.291Z"
+  },
+  {
+    "fileName": "f1.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\f1.mp4",
+    "publicId": "portfolio/portfolio/f1",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777306811/portfolio/portfolio/f1.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:20:12.128Z"
+  },
+  {
+    "fileName": "f1.png",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\f1.png",
+    "publicId": "portfolio/portfolio/f1",
+    "url": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306814/portfolio/portfolio/f1.png",
+    "resourceType": "image",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:20:13.746Z"
+  },
+  {
+    "fileName": "logo_dot.png",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\logo_dot.png",
+    "publicId": "portfolio/portfolio/logo_dot",
+    "url": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306818/portfolio/portfolio/logo_dot.png",
+    "resourceType": "image",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:20:17.773Z"
+  },
+  {
+    "fileName": "Muntazir.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\Muntazir.mp4",
+    "publicId": "portfolio/portfolio/Muntazir",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777306821/portfolio/portfolio/Muntazir.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:20:21.530Z"
+  },
+  {
+    "fileName": "muntazir.png",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\muntazir.png",
+    "publicId": "portfolio/portfolio/muntazir",
+    "url": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306824/portfolio/portfolio/muntazir.png",
+    "resourceType": "image",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:20:23.223Z"
+  },
+  {
+    "fileName": "IMG_7653-Enhanced-NR.png",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\events\\IMG_7653-Enhanced-NR.png",
+    "publicId": "portfolio/portfolio/portfolio data/events/IMG_7653-Enhanced-NR",
+    "url": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306849/portfolio/portfolio/portfolio%20data/events/IMG_7653-Enhanced-NR.png",
+    "resourceType": "image",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:20:48.792Z"
+  },
+  {
+    "fileName": "A6.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\fashion shoot\\down and awake\\A6.mp4",
+    "publicId": "portfolio/portfolio/portfolio data/fashion shoot/down and awake/A6",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777306858/portfolio/portfolio/portfolio%20data/fashion%20shoot/down%20and%20awake/A6.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:20:58.339Z"
+  },
+  {
+    "fileName": "A8.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\fashion shoot\\down and awake\\A8.mp4",
+    "publicId": "portfolio/portfolio/portfolio data/fashion shoot/down and awake/A8",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777306868/portfolio/portfolio/portfolio%20data/fashion%20shoot/down%20and%20awake/A8.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:21:09.638Z"
+  },
+  {
+    "fileName": "Detail 1 (1).jpg",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\fashion shoot\\down and awake\\Detail 1 (1).jpg",
+    "publicId": "portfolio/portfolio/portfolio data/fashion shoot/down and awake/Detail 1 (1)",
+    "url": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306872/portfolio/portfolio/portfolio%20data/fashion%20shoot/down%20and%20awake/Detail%201%20%281%29.jpg",
+    "resourceType": "image",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:21:12.347Z"
+  },
+  {
+    "fileName": "Detail 1.jpg",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\fashion shoot\\down and awake\\Detail 1.jpg",
+    "publicId": "portfolio/portfolio/portfolio data/fashion shoot/down and awake/Detail 1",
+    "url": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306875/portfolio/portfolio/portfolio%20data/fashion%20shoot/down%20and%20awake/Detail%201.jpg",
+    "resourceType": "image",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:21:15.071Z"
+  },
+  {
+    "fileName": "Detail 2.jpg",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\fashion shoot\\down and awake\\Detail 2.jpg",
+    "publicId": "portfolio/portfolio/portfolio data/fashion shoot/down and awake/Detail 2",
+    "url": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306878/portfolio/portfolio/portfolio%20data/fashion%20shoot/down%20and%20awake/Detail%202.jpg",
+    "resourceType": "image",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:21:18.135Z"
+  },
+  {
+    "fileName": "side upper angle.jpg",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\fashion shoot\\down and awake\\side upper angle.jpg",
+    "publicId": "portfolio/portfolio/portfolio data/fashion shoot/down and awake/side upper angle",
+    "url": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306881/portfolio/portfolio/portfolio%20data/fashion%20shoot/down%20and%20awake/side%20upper%20angle.jpg",
+    "resourceType": "image",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:21:20.636Z"
+  },
+  {
+    "fileName": "Side.jpg",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\fashion shoot\\down and awake\\Side.jpg",
+    "publicId": "portfolio/portfolio/portfolio data/fashion shoot/down and awake/Side",
+    "url": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306883/portfolio/portfolio/portfolio%20data/fashion%20shoot/down%20and%20awake/Side.jpg",
+    "resourceType": "image",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:21:23.360Z"
+  },
+  {
+    "fileName": "DSC_5030.jpg",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\fashion shoot\\triksha\\DSC_5030.jpg",
+    "publicId": "portfolio/portfolio/portfolio data/fashion shoot/triksha/DSC_5030",
+    "url": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306886/portfolio/portfolio/portfolio%20data/fashion%20shoot/triksha/DSC_5030.jpg",
+    "resourceType": "image",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:21:26.534Z"
+  },
+  {
+    "fileName": "DSC_5103.jpg",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\fashion shoot\\triksha\\DSC_5103.jpg",
+    "publicId": "portfolio/portfolio/portfolio data/fashion shoot/triksha/DSC_5103",
+    "url": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306889/portfolio/portfolio/portfolio%20data/fashion%20shoot/triksha/DSC_5103.jpg",
+    "resourceType": "image",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:21:28.878Z"
+  },
+  {
+    "fileName": "DSC_5135.jpg",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\fashion shoot\\triksha\\DSC_5135.jpg",
+    "publicId": "portfolio/portfolio/portfolio data/fashion shoot/triksha/DSC_5135",
+    "url": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306892/portfolio/portfolio/portfolio%20data/fashion%20shoot/triksha/DSC_5135.jpg",
+    "resourceType": "image",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:21:32.562Z"
+  },
+  {
+    "fileName": "DSC_5266.jpg",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\fashion shoot\\triksha\\DSC_5266.jpg",
+    "publicId": "portfolio/portfolio/portfolio data/fashion shoot/triksha/DSC_5266",
+    "url": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306899/portfolio/portfolio/portfolio%20data/fashion%20shoot/triksha/DSC_5266.jpg",
+    "resourceType": "image",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:21:39.125Z"
+  },
+  {
+    "fileName": "Triksha Fashion.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\fashion shoot\\triksha\\Triksha Fashion.mp4",
+    "publicId": "portfolio/portfolio/portfolio data/fashion shoot/triksha/Triksha Fashion",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777306918/portfolio/portfolio/portfolio%20data/fashion%20shoot/triksha/Triksha%20Fashion.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:22:00.486Z"
+  },
+  {
+    "fileName": "AIU-West zone-Kabbadi tournament.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\moonstone\\aftermovie\\AIU-West zone-Kabbadi tournament.mp4",
+    "publicId": "portfolio/portfolio/portfolio data/moonstone/aftermovie/AIU-West zone-Kabbadi tournament",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777306929/portfolio/portfolio/portfolio%20data/moonstone/aftermovie/AIU-West%20zone-Kabbadi%20tournament.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:22:10.474Z"
+  },
+  {
+    "fileName": "Ash King.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\moonstone\\reels\\Ash King.mp4",
+    "publicId": "portfolio/portfolio/portfolio data/moonstone/reels/Ash King",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777306998/portfolio/portfolio/portfolio%20data/moonstone/reels/Ash%20King.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:23:18.561Z"
+  },
+  {
+    "fileName": "Day 3.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\moonstone\\reels\\Day 3.mp4",
+    "publicId": "portfolio/portfolio/portfolio data/moonstone/reels/Day 3",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777307009/portfolio/portfolio/portfolio%20data/moonstone/reels/Day%203.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:23:30.426Z"
+  },
+  {
+    "fileName": "MS Cultural.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\moonstone\\reels\\MS Cultural.mp4",
+    "publicId": "portfolio/portfolio/portfolio data/moonstone/reels/MS Cultural",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777307016/portfolio/portfolio/portfolio%20data/moonstone/reels/MS%20Cultural.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:23:36.308Z"
+  },
+  {
+    "fileName": "ifpc promotion.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\typgraphy\\ifpc promotion.mp4",
+    "publicId": "portfolio/portfolio/portfolio data/typgraphy/ifpc promotion",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777307019/portfolio/portfolio/portfolio%20data/typgraphy/ifpc%20promotion.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:23:39.097Z"
+  },
+  {
+    "fileName": "tedx date reveal bars.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\typgraphy\\tedx date reveal bars.mp4",
+    "publicId": "portfolio/portfolio/portfolio data/typgraphy/tedx date reveal bars",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777307022/portfolio/portfolio/portfolio%20data/typgraphy/tedx%20date%20reveal%20bars.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:23:42.835Z"
+  },
+  {
+    "fileName": "bandhavgarh ad new.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\wildlife\\bandhavgarh ad new.mp4",
+    "publicId": "portfolio/portfolio/portfolio data/wildlife/bandhavgarh ad new",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777307029/portfolio/portfolio/portfolio%20data/wildlife/bandhavgarh%20ad%20new.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:23:50.138Z"
+  },
+  {
+    "fileName": "beauty.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\wildlife\\beauty.mp4",
+    "publicId": "portfolio/portfolio/portfolio data/wildlife/beauty",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777307034/portfolio/portfolio/portfolio%20data/wildlife/beauty.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:23:54.275Z"
+  },
+  {
+    "fileName": "monsoon 1.mp4",
+    "localPath": "D:\\sujal\\dev\\Others\\film-folio-studio-main\\film-folio-studio-main\\src\\assets\\portfolio data\\wildlife\\monsoon 1.mp4",
+    "publicId": "portfolio/portfolio/portfolio data/wildlife/monsoon 1",
+    "url": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777307041/portfolio/portfolio/portfolio%20data/wildlife/monsoon%201.mp4",
+    "resourceType": "video",
+    "type": "upload",
+    "uploadedAt": "2026-04-27T16:24:01.752Z"
+  }
+]
