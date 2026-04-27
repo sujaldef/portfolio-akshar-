@@ -42,7 +42,9 @@ const getTitleFromPath = (filePath: string) => {
 
 export const loadPortfolioMedia = (): PortfolioMediaItem[] => {
   const mediaItems = getCloudinaryMediaEntries()
-    .filter((entry) => entry.originalPath.toLowerCase().includes('portfolio data/'))
+    .filter((entry) =>
+      entry.originalPath.toLowerCase().includes('portfolio data/'),
+    )
     .map((entry) => {
       const type = entry.type === 'video' ? 'video' : 'photo';
 

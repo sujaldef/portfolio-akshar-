@@ -6,26 +6,26 @@ import { getCloudinaryUrlByFileName } from '@/utils/cloudinary-urls';
 const featured = [
   {
     id: 1,
-    title: 'A6',
+    title: 'Muntazir',
     category: 'Fashion Shoot',
-    year: '2025',
-    video: getCloudinaryUrlByFileName('A6.mp4') ?? '',
+    year: '2026',
+    video: getCloudinaryUrlByFileName('muntazir.mp4') ?? '',
     cover: getCloudinaryUrlByFileName('muntazir.png') ?? '',
   },
   {
     id: 2,
-    title: 'Bandhavgarh Ad New',
-    category: 'Wildlife',
-    year: '2024',
-    video: getCloudinaryUrlByFileName('bandhavgarh ad new.mp4') ?? '',
+    title: 'f1 campaign',
+    category: 'Commercial',
+    year: '2026',
+    video: getCloudinaryUrlByFileName('f1.mp4') ?? '',
     cover: getCloudinaryUrlByFileName('f1.png') ?? '',
   },
   {
     id: 3,
-    title: 'Ifpc Promotion',
-    category: 'Typgraphy',
-    year: '2024',
-    video: getCloudinaryUrlByFileName('ifpc promotion.mp4') ?? '',
+    title: 'bandhavgarh',
+    category: 'Wildlife',
+    year: '2025',
+    video: getCloudinaryUrlByFileName('beauty.mp4') ?? '',
     cover: getCloudinaryUrlByFileName('card_bandhav.png') ?? '',
   },
 ];
@@ -36,6 +36,7 @@ const VideoCard = ({ item }: { item: any }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [shouldLoad, setShouldLoad] = useState(false);
+  const preserveFullFrame = item.title === 'Muntazir';
   const toggleFullscreen = () => {
     const v = videoRef.current;
     if (!v) return;
@@ -103,7 +104,9 @@ const VideoCard = ({ item }: { item: any }) => {
         muted
         playsInline
         preload="none"
-        className="aspect-video w-full object-cover transition duration-300"
+        className={`aspect-video w-full transition duration-300 ${
+          preserveFullFrame ? 'bg-black object-contain' : 'object-cover'
+        }`}
         onEnded={() => setIsPlaying(false)}
         {...(shouldLoad ? { src: item.video } : {})}
       />
