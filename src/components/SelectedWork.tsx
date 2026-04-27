@@ -124,7 +124,7 @@ useEffect(() => {
         if (entry.isIntersecting) {
           setShouldLoad(true);
         } else {
-          // 🔥 OUT OF VIEW → pause + mute
+          // 🔥 OUT OF VIEW → pause  + mute
           v.pause();
           v.muted = true;
           setIsMuted(true);
