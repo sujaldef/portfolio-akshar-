@@ -75,9 +75,9 @@ const ContactSection = () => {
             className="group inline-flex items-center gap-3 text-primary transition-all"
           >
             <Mail size={18} />
-            <span className="text-sm uppercase tracking-[0.2em] group-hover:underline">
-              aksharananyashrivastava@gmail.com
-            </span>
+          <span className="text-sm md:text-sm text-xs uppercase md:tracking-[0.2em] tracking-[0.05em] break-words group-hover:underline">
+  aksharananyashrivastava@gmail.com
+</span>
           </a>
 
           {/* PORTFOLIO LINK */}
