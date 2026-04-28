@@ -29,12 +29,7 @@ Director of Photography, Photographer & Editor with 5+ years of experience.
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-reveal-up-delay-2">
-        <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-          Scroll
-        </span>
-        <div className="w-px h-8 bg-muted-foreground/30" />
-      </div>
+      
     </section>
   );
 };
