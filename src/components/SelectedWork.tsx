@@ -25,14 +25,24 @@ const featured = [
   },
   {
     id: 3,
-    title: 'bandhavgarh',
-    category: 'Wildlife',
-    year: '2025',
+    title: 'bunglow no.6',
+    category: 'cafe',
+    year: '2026',
     video:
-      'https://res.cloudinary.com/dmng0pqkx/video/upload/v1777307034/portfolio/portfolio/portfolio%20data/wildlife/beauty.mp4',
+      'https://res.cloudinary.com/dmng0pqkx/video/upload/v1777567907/Cafe_Portfolio_gwqizd.mp4',
     cover:
-      'https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306808/portfolio/portfolio/card_bandhav.png',
+      'https://res.cloudinary.com/dmng0pqkx/image/upload/v1777566647/DSC02418.jpg_ttwxox.jpg',
   },
+  // {
+  //   id: 3,
+  //   title: 'bandhavgarh',
+  //   category: 'Wildlife',
+  //   year: '2025',
+  //   video:
+  //     'https://res.cloudinary.com/dmng0pqkx/video/upload/v1777307034/portfolio/portfolio/portfolio%20data/wildlife/beauty.mp4',
+  //   cover:
+  //     'https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306808/portfolio/portfolio/card_bandhav.png',
+  // },
 ];
 
 const VideoCard = ({ item }: { item: any }) => {

@@ -6,8 +6,8 @@ const userImgUrl =
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-24 md:py-32 px-6 md:px-16">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+  <section id="about" className="pt-0 pb-24 md:pb-32 px-6 md:px-16">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
         {/* TEXT */}
         <div>
           <p className="section-label mb-3">About</p>
@@ -18,8 +18,7 @@ const AboutSection = () => {
             <br />
             that connect
           </h2>
-
-          <div className="space-y-5 text-muted-foreground text-sm leading-relaxed max-w-lg">
+<div className="space-y-6 text-muted-foreground text-base md:text-lg leading-relaxed max-w-2xl">
             <p>
               With over five years behind the lens, I craft cinematic visuals
               that blend emotion with intention. Working as a Director of

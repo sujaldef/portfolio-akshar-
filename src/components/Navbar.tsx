@@ -6,7 +6,7 @@ const logo =
   'https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306818/portfolio/portfolio/logo_dot.png';
 
 const navItems = [
-  { label: 'Work', href: '/#work' },
+  { label: 'Work', href: '/projects' },
   { label: 'About', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
 ];

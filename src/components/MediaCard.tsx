@@ -131,9 +131,7 @@ const handleMouseLeave = () => {
         <h3 className="truncate text-sm font-medium text-white">
           {item.title}
         </h3>
-        <p className="text-[11px] uppercase tracking-widest text-white/70">
-          {item.category}
-        </p>
+        
       </div>
     </article>
   );

@@ -1,49 +1,55 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import MediaCard from '@/components/MediaCard';
 import MediaModal from '@/components/MediaModal';
 import {
   loadPortfolioMedia,
   type PortfolioMediaItem,
 } from '@/utils/loadPortfolioMedia';
-
 const filters = ['All', 'Photos', 'Videos'] as const;
 const INITIAL_BATCH_SIZE = 12;
 const BATCH_SIZE = 9;
+const canonicalOrder = ['Events', 'Fashion', 'Typography', 'Wildlife', 'Cafe'];
+
+const shuffleItems = <T,>(items: T[]) => {
+  const result = [...items];
+
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
+};
 
 const ProjectsGallery = () => {
   const [filter, setFilter] = useState<(typeof filters)[number]>('All');
   const [category, setCategory] = useState('All');
   const [activeItem, setActiveItem] = useState<PortfolioMediaItem | null>(null);
   const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH_SIZE);
-
-  const mediaItems = useMemo(() => loadPortfolioMedia(), []);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+  const mediaItems = useMemo(() => shuffleItems(loadPortfolioMedia()), []);
 
   const categories = useMemo(() => {
-    // Define canonical category order
-    // (categories are already normalized from loadPortfolioMedia.ts)
-    const canonicalOrder = [
-      'Events',
-      'Fashion',
-      'Typography',
-      'Wildlife',
-      'Cafe',
-    ];
+    const categoriesForFilter = new Set(
+      mediaItems
+        .filter((item) => {
+          if (filter === 'All') return true;
+          if (filter === 'Photos') return item.type === 'photo';
+          return item.type === 'video';
+        })
+        .map((item) => item.category),
+    );
 
-    // Get unique categories from current media items
-    const presentCategories = new Set(mediaItems.map((m) => m.category));
-
-    // Filter to only categories that have media
-    let categoryList = canonicalOrder.filter((c) => presentCategories.has(c));
-
-    // For Photos filter: exclude Wildlife and Typography
-    if (filter === 'Photos') {
-      categoryList = categoryList.filter(
-        (c) => !['Wildlife', 'Typography'].includes(c),
-      );
-    }
-
-    return ['All', ...categoryList];
+    return ['All', ...canonicalOrder.filter((c) => categoriesForFilter.has(c))];
   }, [mediaItems, filter]);
+
+  useEffect(() => {
+    if (category !== 'All' && !categories.includes(category)) {
+      setCategory('All');
+    }
+  }, [category, categories]);
   const filteredItems = useMemo(() => {
     return mediaItems.filter((item) => {
       const typeMatch =
@@ -53,18 +59,10 @@ const ProjectsGallery = () => {
             ? item.type === 'photo'
             : item.type === 'video';
 
-      // 🚫 block categories in Photos tab
-      const blockPhotosCategories = ['Wildlife', 'Typography'];
-
-      const categoryAllowedInPhotos =
-        filter === 'Photos'
-          ? !blockPhotosCategories.includes(item.category)
-          : true;
-
       const categoryMatch =
         category === 'All' ? true : item.category === category;
 
-      return typeMatch && categoryMatch && categoryAllowedInPhotos;
+      return typeMatch && categoryMatch;
     });
   }, [mediaItems, filter, category]);
   const visibleItems = useMemo(() => {
@@ -76,14 +74,6 @@ const ProjectsGallery = () => {
   const updateFilter = (nextFilter: (typeof filters)[number]) => {
     setFilter(nextFilter);
     setVisibleCount(INITIAL_BATCH_SIZE);
-
-    // 🔥 Reset category if invalid for Photos
-    if (
-      nextFilter === 'Photos' &&
-      ['wildlife', 'typography'].includes(category.toLowerCase())
-    ) {
-      setCategory('Events'); // or 'All' if you prefer
-    }
   };
 
   const updateCategory = (nextCategory: string) => {
@@ -92,7 +82,7 @@ const ProjectsGallery = () => {
   };
 
   return (
-    <section className="px-6 pb-24 md:px-16">
+    <section className="px-6 pb-24  md:px-16">
       <div className="mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
         <div className="space-y-4">
           <div>
@@ -102,22 +92,30 @@ const ProjectsGallery = () => {
             <div className="mt-3 h-[2px] w-16 bg-yellow-400" />
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {categories.slice(1).map((folderCategory) => (
-              <button
-                key={folderCategory}
-                type="button"
-                onClick={() => updateCategory(folderCategory)}
-                className={`rounded-full border px-3 py-1 text-[11px] uppercase tracking-widest transition ${
-                  category === folderCategory
-                    ? 'border-yellow-400 bg-yellow-400/10 text-yellow-300'
-                    : 'border-neutral-700 text-neutral-400 hover:border-neutral-500 hover:text-neutral-200'
-                }`}
-              >
-                {folderCategory}
-              </button>
-            ))}
-          </div>
+          <div className="flex flex-col md:flex-row md:items-center md:gap-6">
+  {/* LEFT LABEL */}
+  <span className="text-xs uppercase font-bold tracking-widest text-white/80">
+    Category :
+  </span>
+
+  {/* TABS */}
+  <div className="flex flex-wrap gap-2 mt-2 md:mt-0">
+    {categories.slice(1).map((folderCategory) => (
+      <button
+        key={folderCategory}
+        type="button"
+        onClick={() => updateCategory(folderCategory)}
+        className={`rounded-full border px-3 py-1 text-[11px] uppercase tracking-widest transition ${
+          category === folderCategory
+            ? 'border-yellow-400 bg-yellow-400/10 text-yellow-300'
+            : 'border-neutral-700 text-neutral-400 hover:border-neutral-500 hover:text-neutral-200'
+        }`}
+      >
+        {folderCategory}
+      </button>
+    ))}
+  </div>
+</div>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
