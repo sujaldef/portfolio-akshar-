@@ -51,7 +51,7 @@ const VideoCard = ({ item }: { item: any }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [shouldLoad, setShouldLoad] = useState(false);
-  const preserveFullFrame = item.title === 'Muntazir';
+  const preserveFullFrame = item.title === 'Muntazir' || item.title === 'bunglow no.6';
   const toggleFullscreen = () => {
     const v = videoRef.current;
     if (!v) return;
