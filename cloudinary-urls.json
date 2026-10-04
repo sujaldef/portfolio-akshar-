@@ -6,6 +6,7 @@
   "portfolio data/cafe/cafe5.jpg": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777324826/portfolio/portfolio/Cafe/DSC02662-2.jpg",
   "portfolio data/cafe/cafe6.jpg": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777324828/portfolio/portfolio/Cafe/DSC04191-2.jpg",
   "portfolio data/cafe/cafe7.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777567907/Cafe_Portfolio_gwqizd.mp4",
+
   "portfolio data/events/moonstone/aftermovie/aftermovie1.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777327269/portfolio/portfolio/events/moonstone/aftermovie/AIU-West%20zone-Kabbadi%20tournament.mp4",
   "portfolio data/events/moonstone/aftermovie/aftermovie2.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777327937/portfolio/portfolio/events/moonstone/aftermovie/moonstone_aftermovie.mp4",
   "portfolio data/events/moonstone/photos/moonstone1.jpg": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777327940/portfolio/portfolio/events/moonstone/photos/Copy%20of%20DSC07460%201.jpg",
@@ -23,6 +24,7 @@
   "portfolio data/events/moonstone/reels/reels1.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777327348/portfolio/portfolio/events/moonstone/reels/Ash%20King.mp4",
   "portfolio data/events/moonstone/reels/reels2.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777327359/portfolio/portfolio/events/moonstone/reels/Day%203.mp4",
   "portfolio data/events/moonstone/reels/reels3.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777327369/portfolio/portfolio/events/moonstone/reels/MS%20Cultural.mp4",
+
   "portfolio data/fashion/car shoot/carshoot1.jpg": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777327372/portfolio/portfolio/fashion/car%20shoot/DSC02878-2.jpg",
   "portfolio data/fashion/car shoot/carshoot2.jpg": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777327375/portfolio/portfolio/fashion/car%20shoot/DSC02907-2.jpg",
   "portfolio data/fashion/car shoot/carshoot3.jpg": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777327377/portfolio/portfolio/fashion/car%20shoot/DSC02933-2.jpg",
@@ -41,9 +43,20 @@
   "portfolio data/fashion/triksha/triksha4.jpg": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777328016/portfolio/portfolio/fashion/triksha/DSC_5184.jpg",
   "portfolio data/fashion/triksha/triksha5.jpg": "https://res.cloudinary.com/dmng0pqkx/image/upload/v1777327434/portfolio/portfolio/fashion/triksha/DSC_5266.jpg",
   "portfolio data/fashion/triksha/triksha6.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777327448/portfolio/portfolio/fashion/triksha/Triksha%20Fashion.mp4",
+
   "portfolio data/typography/typography1.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777327453/portfolio/portfolio/typography/ifpc%20promotion.mp4",
   "portfolio data/typography/typography2.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777327457/portfolio/portfolio/typography/tedx%20date%20reveal%20bars.mp4",
+
   "portfolio data/wildlife/wildlife1.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777327470/portfolio/portfolio/wildlife/bandhavgarh%20ad%20new.mp4",
   "portfolio data/wildlife/wildlife2.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777327478/portfolio/portfolio/wildlife/beauty.mp4",
-  "portfolio data/wildlife/wildlife3.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777327486/portfolio/portfolio/wildlife/monsoon%201.mp4"
+  "portfolio data/wildlife/wildlife3.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777327486/portfolio/portfolio/wildlife/monsoon%201.mp4",
+
+  "portfolio data/travel/travel1.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1791097158/manali_sc6xj8.mp4",
+  "portfolio data/travel/travel2.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1791097017/bamaniya_zthfcm.mp4",
+  "portfolio data/travel/travel3.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1791096836/manali_grid_zpy2ek.mp4",
+
+  "portfolio data/commercials/commercial1.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1791097013/floral_ztiqgg.mp4",
+  "portfolio data/commercials/commercial2.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1791097009/gramiyaa_xraqpx.mp4",
+  "portfolio data/commercials/commercial3.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1791097040/redbull_marathon_asnil1.mp4",
+  "portfolio data/commercials/commercial4.mp4": "https://res.cloudinary.com/dmng0pqkx/video/upload/v1777306811/portfolio/portfolio/f1.mp4"
 }

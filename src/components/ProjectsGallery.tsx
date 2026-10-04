@@ -8,7 +8,7 @@ import {
 const filters = ['All', 'Photos', 'Videos'] as const;
 const INITIAL_BATCH_SIZE = 12;
 const BATCH_SIZE = 9;
-const canonicalOrder = ['Events', 'Fashion', 'Typography', 'Wildlife', 'Cafe'];
+const canonicalOrder = ['Events', 'Fashion', 'Typography', 'Wildlife', 'Cafe','Commercials','Travel'];
 
 const shuffleItems = <T,>(items: T[]) => {
   const result = [...items];

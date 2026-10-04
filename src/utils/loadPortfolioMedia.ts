@@ -1,3 +1,4 @@
+
 import { getCloudinaryMediaEntries } from '@/data/cloudinaryMedia';
 
 export type PortfolioMediaType = 'photo' | 'video';
@@ -9,18 +10,22 @@ export interface PortfolioMediaItem {
   title: string;
 }
 
-// 🔥 SINGLE SOURCE OF TRUTH FOR CATEGORIES
+// SINGLE SOURCE OF TRUTH FOR CATEGORIES
 const VALID_CATEGORIES = {
   events: 'Events',
   fashion: 'Fashion',
   typography: 'Typography',
   wildlife: 'Wildlife',
   cafe: 'Cafe',
+  commercials: 'Commercials',
+  travel: 'Travel',
 } as const;
 
 /**
- * Extract and normalize category from portfolio data path
- * Path format: "portfolio data/<category>/<subfolders/files>"
+ * Extract and normalize category from portfolio data path.
+ *
+ * Expected path format:
+ * "portfolio data/<category>/<subfolders/files>"
  */
 const getCategoryFromPath = (filePath: string): string => {
   const normalized = filePath.replace(/\\/g, '/');
@@ -32,11 +37,12 @@ const getCategoryFromPath = (filePath: string): string => {
     return 'Other';
   }
 
-  const folderName = match[1].toLowerCase();
+  const folderName = match[1].toLowerCase().trim();
 
-  // Return normalized category name or 'Other'
   return (
-    VALID_CATEGORIES[folderName as keyof typeof VALID_CATEGORIES] || 'Other'
+    VALID_CATEGORIES[
+      folderName as keyof typeof VALID_CATEGORIES
+    ] || 'Other'
   );
 };
 
@@ -46,29 +52,43 @@ const toTitleCase = (value: string) => {
     .replace(/\s+/g, ' ')
     .trim()
     .split(' ')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .map(
+      (word) => word.charAt(0).toUpperCase() + word.slice(1),
+    )
     .join(' ');
 };
 
 const getTitleFromPath = (filePath: string) => {
   const normalized = filePath.replace(/\\/g, '/');
-  const fileName = normalized.substring(normalized.lastIndexOf('/') + 1);
 
-  return toTitleCase(fileName.replace(/\.[^.]+$/, ''));
+  const fileName = normalized.substring(
+    normalized.lastIndexOf('/') + 1,
+  );
+
+  return toTitleCase(
+    fileName.replace(/\.[^.]+$/, ''),
+  );
 };
 
 export const loadPortfolioMedia = (): PortfolioMediaItem[] => {
-  return (
-    getCloudinaryMediaEntries()
-      .map((entry) => ({
-        src: entry.cloudinaryUrl,
-        type:
-          entry.type === 'video' ? 'video' : ('photo' as PortfolioMediaType),
-        category: getCategoryFromPath(entry.originalPath),
-        title: getTitleFromPath(entry.originalPath),
-      }))
-      // 🚫 Filter out 'Other' - only return valid categories
-      .filter((item) => item.category !== 'Other')
-      .sort((a, b) => a.title.localeCompare(b.title))
-  );
+  return getCloudinaryMediaEntries()
+    .map((entry) => ({
+      src: entry.cloudinaryUrl,
+
+      type:
+        entry.type === 'video'
+          ? 'video'
+          : ('photo' as PortfolioMediaType),
+
+      category: getCategoryFromPath(entry.originalPath),
+
+      title: getTitleFromPath(entry.originalPath),
+    }))
+
+    // Only return recognized portfolio categories
+    .filter((item) => item.category !== 'Other')
+
+    .sort((a, b) =>
+      a.title.localeCompare(b.title),
+    );
 };

@@ -26,13 +26,13 @@ const featured: WorkItem[] = [
   },
   {
     id: 2,
-    title: 'f1 campaign',
-    category: 'Commercial',
+    title: 'Manali',
+    category: 'Travel',
     year: '2026',
     video:
-      'https://res.cloudinary.com/dmng0pqkx/video/upload/v1777306811/portfolio/portfolio/f1.mp4',
+      'https://res.cloudinary.com/dmng0pqkx/video/upload/v1791097158/manali_sc6xj8.mp4',
     cover:
-      'https://res.cloudinary.com/dmng0pqkx/image/upload/v1777306814/portfolio/portfolio/f1.png',
+      'https://res.cloudinary.com/dmng0pqkx/image/upload/v1791097285/Screenshot_2026-10-04_123103_n0y291.png',
   },
   {
     id: 3,
@@ -53,8 +53,10 @@ const VideoCard = ({ item }: { item: WorkItem }) => {
   const [isMuted, setIsMuted] = useState(true);
   const [shouldLoad, setShouldLoad] = useState(false);
 
-  const preserveFullFrame =
-    item.title === 'Muntazir' || item.title === 'bunglow no.6';
+const preserveFullFrame =
+  item.title === 'Muntazir' ||
+  item.title === 'Manali' ||
+  item.title === 'bunglow no.6';
 
   const toggleFullscreen = (e: React.MouseEvent) => {
     e.stopPropagation(); // Prevents triggering container's onClick (togglePlay)
